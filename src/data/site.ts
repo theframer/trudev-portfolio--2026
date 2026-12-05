@@ -2,11 +2,11 @@ export const site = {
   name: "Amal Dev Anilkumar",
   brand: "TRUDEV",
   location: "India",
-  email: "amaldevanil129@gmail.com",
+  email: "hello@trudev.in",
   links: {
-    linkedin: "https://www.linkedin.com/",
-    github: "https://github.com/",
-    instagram: "https://www.instagram.com/"
+    linkedin: "https://www.linkedin.com/in/amal-dev-anilkumar-295071216",
+    github: "https://github.com/theframer",
+    instagram: "https://www.instagram.com/amal_dv_/"
   }
 };
 

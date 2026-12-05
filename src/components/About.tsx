@@ -24,8 +24,9 @@ export default function About() {
           <div className="about-introduction">
             <p className="about-lead">
               I&apos;m <span className="about-name">Amal Dev Anilkumar</span>, a
-              software developer who enjoys turning real-world problems into
-              working technology.
+              Business Solution Architect and Software Developer with 4+ years
+              of hands-on experience in multi-tenant SaaS platforms and the
+              Zoho ecosystem (Zoho CRM Certified Administrator).
             </p>
 
             <div
@@ -36,24 +37,9 @@ export default function About() {
               aria-hidden={!isExpanded}
             >
               <p>
-                This is probably the part where I&apos;m supposed to give you a
-                standard intro.
-              </p>
-
-              <p>
-                I’m Amal Dev Anilkumar, a software developer focused on building
-                web applications, APIs, integrations, and business systems. My
-                experience spans full-stack development, CRM customization,
-                workflow automation, and connecting platforms through APIs and
-                webhooks.
-              </p>
-
-              <p>
-                I enjoy turning complex business requirements into practical
-                software solutions, from designing data models and automating
-                processes to building user-facing applications. Through TRUDEV,
-                I share my projects, developer tools, and ongoing technical
-                work.
+                I work mainly with JavaScript, TypeScript, React, Next.js and
+                Node.js, and build MCP and AI agent implementations with
+                automation and third-party integrations.
               </p>
 
               <p>

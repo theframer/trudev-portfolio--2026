@@ -14,10 +14,10 @@ const achievements = [
   },
   {
     number: "02",
-    type: "RECOGNITION",
-    title: "Zoho Premium Partner Developer",
+    type: "MILESTONE",
+    title: "Zoho Premium Partner",
     description:
-      "Professional recognition associated with development work within the Zoho ecosystem and the delivery of business solutions.",
+      "Helped OHO Solutions achieve Zoho Premium Partner status through delivered client projects and technical work in the Zoho ecosystem.",
     meta: "One Hub Operations Pvt. Ltd.",
   },
   {
@@ -45,7 +45,7 @@ export default function Achievements() {
     >
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">03 · ACHIEVEMENTS</p>
+          <p className="section-eyebrow">05 · CERTIFICATION</p>
 
           <h2 id="achievements-title">
             PROOF

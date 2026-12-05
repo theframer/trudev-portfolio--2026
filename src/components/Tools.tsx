@@ -34,7 +34,7 @@ export default function Tools() {
     <section id="tools" className="content-section tools-section">
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">FREE TOOLS</p>
+          <p className="section-eyebrow">08 · FREE TOOLS</p>
           <h2>
             USE THEM,
             <br />

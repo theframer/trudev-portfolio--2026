@@ -3,12 +3,12 @@ import Link from "next/link";
 
 const footerLinks = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
   { label: "Work", href: "#work" },
-  { label: "Achievements", href: "#achievements" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Clients", href: "#clients" },
+  { label: "Education", href: "#education" },
   { label: "Tools", href: "#tools" },
-  { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -29,9 +29,9 @@ export default function Footer() {
           </a>
 
           <p>
-            Software Developer
+            Solutions Architect & Full Stack Developer
             <br />
-            Alappuzha, Kerala, India, 688011
+            Alappuzha, Kerala, India
           </p>
         </div>
 

@@ -3,12 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 
 function CountUp({ end }: { end: number }) {
-  const [count, setCount] = useState(0);
+  // Start at the real value so the static HTML renders the correct number.
+  // After mount, animate from 0 as an enhancement.
+  const [count, setCount] = useState(end);
+  const [mounted, setMounted] = useState(false);
   const numberRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const element = numberRef.current;
+    setMounted(true);
+    setCount(0);
+  }, []);
 
+  useEffect(() => {
+    if (!mounted) return;
+
+    const element = numberRef.current;
     if (!element) return;
 
     const reducedMotion = window.matchMedia(
@@ -16,20 +25,16 @@ function CountUp({ end }: { end: number }) {
     ).matches;
 
     if (reducedMotion) {
-      const frame = requestAnimationFrame(() => {
-        setCount(end);
-      });
-      return () => cancelAnimationFrame(frame);
+      setCount(end);
+      return;
     }
 
     let animationFrame = 0;
-    let observer: IntersectionObserver | undefined;
-
-    observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
 
-        observer?.disconnect();
+        observer.disconnect();
 
         const duration = 1200;
         let startTime: number | undefined;
@@ -38,8 +43,6 @@ function CountUp({ end }: { end: number }) {
           if (startTime === undefined) startTime = timestamp;
 
           const progress = Math.min((timestamp - startTime) / duration, 1);
-
-          // Ease-out effect: fast at first, slower near the target.
           const easedProgress = 1 - Math.pow(1 - progress, 3);
 
           setCount(Math.round(easedProgress * end));
@@ -57,10 +60,10 @@ function CountUp({ end }: { end: number }) {
     observer.observe(element);
 
     return () => {
-      observer?.disconnect();
+      observer.disconnect();
       cancelAnimationFrame(animationFrame);
     };
-  }, [end]);
+  }, [mounted, end]);
 
   return <span ref={numberRef}>{count}+</span>;
 }
@@ -70,50 +73,25 @@ export default function Clients() {
 
   const industries = [
     "Real Estate",
-    "Swimming & Aquatic Services",
-    "Aged Care",
     "Healthcare",
-    "Clinical Research",
-    "Dermatology",
-    "Outsourcing",
-    "Professional Services",
-    "Building Materials",
-    "Plumbing",
-    "Automotive",
-    "Waste Management",
-    "Cleaning Services",
-    "Digital Marketing",
-    "Food & Beverage",
-    "Confectionery",
-    "Appliances",
-    "Refrigeration",
-    "Fashion & Apparel",
-    "Wine & Beverages",
-    "Organic Food",
-    "Payroll & HR",
-    "Workplace Compliance",
-    "Telecommunications",
-    "Communications APIs",
-    "Financial Services",
     "Education",
-    "Biomedical Engineering",
-    "Medical Services",
-    "Steel & Industrial Materials",
-    "Accounting",
+    "Automotive",
+    "Digital Marketing",
     "Marketing",
-    "Forex & Financial Markets",
-    "Hair Restoration",
-    "Aesthetic Medicine",
-    "Facilities Services",
-    "Home Services",
-    "Spices & Food Products",
-    "Industrial Coatings",
-    "Safety Products",
-    "Laundry Equipment",
-    "Overseas Education",
-    "Photography & Videography",
+    "Financial Services",
+    "Accounting",
+    "Professional Services",
+    "Hospitality",
+    "Food & Beverage",
+    "Telecommunications",
+    "Aged Care",
+    "Outsourcing",
+    "Payroll & HR",
     "Cybersecurity",
-    "Risk Technology",
+    "Biomedical Engineering",
+    "Photography & Videography",
+    "Building Materials",
+    "Fashion & Apparel",
   ];
 
   const visibleIndustries = showAllIndustries
@@ -124,7 +102,7 @@ export default function Clients() {
     <section id="clients" className="content-section clients-section">
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">04 · CLIENTS</p>
+          <p className="section-eyebrow">06 · CLIENTS</p>
 
           <h2>
             WORKING
@@ -136,7 +114,7 @@ export default function Clients() {
         <div className="clients-metrics">
           <div className="client-metric">
             <p className="client-metric-number">
-              <CountUp end={48} />
+              <CountUp end={23} />
             </p>
 
             <p className="client-metric-label">
@@ -148,7 +126,7 @@ export default function Clients() {
 
           <div className="client-metric">
             <p className="client-metric-number">
-              <CountUp end={7} />
+              <CountUp end={6} />
             </p>
 
             <p className="client-metric-label">
@@ -160,7 +138,7 @@ export default function Clients() {
 
           <div className="client-metric">
             <p className="client-metric-number">
-              <CountUp end={30} />
+              <CountUp end={20} />
             </p>
 
             <p className="client-metric-label">

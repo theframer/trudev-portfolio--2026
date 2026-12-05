@@ -8,7 +8,6 @@ import CustomCursor from "@/components/CustomCursor";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import HeroImage from "@/components/ui/HeroImage";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Achievements from "@/components/Achievements";
@@ -16,40 +15,18 @@ import Clients from "@/components/Clients";
 import Experience from "@/components/Experience";
 import Work from "@/components/Work";
 import Tools from "@/components/Tools";
-import Testimonials from "@/components/Testimonials";
 import Education from "@/components/Education";
-import Blog from "@/components/Blog";
 import Personal from "@/components/Personal";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SecretCode from "@/components/SecretCode";
 import secretKey from "@/assets/icons/secret-key.svg";
 
-const CONTACT_PROMPT_SESSION_KEY = "trudev-contact-prompt-shown";
-
 export default function Home() {
   const [showContact, setShowContact] = useState(false);
   const [showSecret, setShowSecret] = useState(false);
   const [isAtBottom, setIsAtBottom] = useState(false);
 
-  useEffect(() => {
-    try {
-      if (window.sessionStorage.getItem(CONTACT_PROMPT_SESSION_KEY)) return;
-    } catch {
-      // Continue with the timed prompt when browser storage is unavailable.
-    }
-
-    const timer = window.setTimeout(() => {
-      setShowContact(true);
-      try {
-        window.sessionStorage.setItem(CONTACT_PROMPT_SESSION_KEY, "1");
-      } catch {
-        // The prompt remains available even if session storage is blocked.
-      }
-    }, 3000);
-
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     function handleScroll() {
@@ -76,20 +53,10 @@ export default function Home() {
   }
 
   function openContactForm() {
-    try {
-      window.sessionStorage.setItem(CONTACT_PROMPT_SESSION_KEY, "1");
-    } catch {
-      // The contact form can still be opened when storage is blocked.
-    }
     setShowContact(true);
   }
 
   function closeContactForm() {
-    try {
-      window.sessionStorage.setItem(CONTACT_PROMPT_SESSION_KEY, "1");
-    } catch {
-      // Dismissal still works when storage is blocked.
-    }
     setShowContact(false);
   }
 
@@ -106,15 +73,13 @@ export default function Home() {
       <main id="top">
         <Hero />
         <About />
+        <Work />
+        <Experience />
         <Skills />
         <Achievements />
         <Clients />
-        <Experience />
-        <Work />
-        <Tools />
-        <Testimonials />
         <Education />
-        <Blog />
+        <Tools />
         <Personal />
         <Contact />
       </main>

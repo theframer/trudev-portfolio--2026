@@ -7,7 +7,7 @@ export default function Personal() {
         <div className="section-container">
           <div className="section-intro">
             <p className="section-eyebrow">
-              11 · BEYOND WORK
+              09 · BEYOND WORK
             </p>
   
             <h2>
@@ -26,10 +26,12 @@ export default function Personal() {
               </p>
   
               <p>
-                Outside of formal work, I spend time exploring
-                experimenting with <strong>social media platforms, marketing, algorithms
-                content creations, automitive, business opportunities</strong>
-                following whatever happens to catch my curiosity.
+                Outside of formal work, I spend time experimenting with{" "}
+                <strong>
+                  social media platforms, marketing, algorithms, content
+                  creation, automotive and business
+                </strong>
+                , following whatever catches my curiosity.
               </p>
             </div>
   
@@ -38,13 +40,13 @@ export default function Personal() {
                 <span>01</span>
                 <h3>SOCIAL MEDIA</h3>
                 <p>
-                  Exploring how new opportunities can be converted to money.
+                  Experimenting with content, audiences and how platforms work.
                 </p>
               </div>
   
               <div className="personal-interest">
                 <span>02</span>
-                <h3>BUISINESS</h3>
+                <h3>BUSINESS</h3>
                 <p>
                   Turning ideas and experiments into things that
                   actually work.

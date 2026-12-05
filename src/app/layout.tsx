@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Amal Dev Anilkumar | Software Developer",
+    default: "Amal Dev Anilkumar | Solutions Architect & Full Stack Developer",
     template: "%s | TRUDEV",
   },
 
   description:
-    "Amal Dev Anilkumar is a software developer building web applications, APIs, integrations, business systems, and digital products. Explore projects, technical work, and engineering experiments at TRUDEV.",
+    "Solutions architect and full stack developer with 4+ years in multi-tenant SaaS, Zoho, integrations and AI agent workflows.",
 
   applicationName: "TRUDEV",
 
@@ -48,9 +48,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Free PDF Editor & Invoice Generator | TRUDEV",
+    title: "Amal Dev Anilkumar | Solutions Architect & Full Stack Developer",
     description:
-      "Edit supported PDF content or create a PDF invoice with free browser-based tools. Your files stay on your device.",
+      "Solutions architect and full stack developer with 4+ years in multi-tenant SaaS, Zoho, integrations and AI agent workflows.",
     siteName: "TRUDEV",
     locale: "en_IN",
     images: [
@@ -58,16 +58,16 @@ export const metadata: Metadata = {
         url: "/opengraph-image?d8b23af9237d0bd8",
         width: 1200,
         height: 630,
-        alt: "TRUDEV — free browser-based PDF editor and invoice generator",
+        alt: "Amal Dev Anilkumar — Solutions Architect & Full Stack Developer",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Free PDF Editor & Invoice Generator | TRUDEV",
+    title: "Amal Dev Anilkumar | Solutions Architect & Full Stack Developer",
     description:
-      "Free browser-based PDF editor and invoice generator. Your files stay on your device.",
+      "Solutions architect and full stack developer with 4+ years in multi-tenant SaaS, Zoho, integrations and AI agent workflows.",
     images: ["/opengraph-image?d8b23af9237d0bd8"],
   },
 };
@@ -99,7 +99,11 @@ export default function RootLayout({
                 "@id": `${SITE_URL}/#person`,
                 name: AUTHOR_NAME,
                 url: `${SITE_URL}/`,
-                jobTitle: "Software Developer",
+                jobTitle: "Solutions Architect & Full Stack Developer",
+                sameAs: [
+                  "https://www.linkedin.com/in/amal-dev-anilkumar-295071216",
+                  "https://github.com/theframer",
+                ],
                 knowsAbout: [
                   "Software Development",
                   "Web Application Development",

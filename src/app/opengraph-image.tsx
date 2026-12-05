@@ -9,7 +9,7 @@ export const contentType = "image/png";
 
 export const dynamic = "force-static";
 
-export const alt = "TRUDEV — free browser-based PDF editor and invoice generator";
+export const alt = "Amal Dev Anilkumar — Solutions Architect & Full Stack Developer";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -59,9 +59,9 @@ export default function OpenGraphImage() {
               letterSpacing: -2,
             }}
           >
-            Free PDF Editor &amp;
+            Amal Dev
             <br />
-            Invoice Generator
+            Anilkumar
           </div>
           <div
             style={{
@@ -70,8 +70,7 @@ export default function OpenGraphImage() {
               maxWidth: 900,
             }}
           >
-            Browser-based tools by Amal Dev Anilkumar — your files stay on your
-            device.
+            Solutions Architect & Full Stack Developer · 4+ years in SaaS, Zoho and AI agent workflows.
           </div>
         </div>
 
@@ -86,7 +85,7 @@ export default function OpenGraphImage() {
         >
           <span>trudev.in</span>
           <span style={{ color: "#ff3b2f", fontWeight: 700 }}>
-            100% in-browser
+            OPEN TO REMOTE
           </span>
         </div>
       </div>

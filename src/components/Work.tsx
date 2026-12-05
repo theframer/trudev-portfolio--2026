@@ -1,82 +1,39 @@
-
 "use client";
-
-import { useState } from "react";
 
 const projects = [
   {
     number: "01",
-    title: "Agent Time Buyers Agency Suite",
-    category: "BUSINESS SOFTWARE · PRODUCT DEVELOPMENT",
-    description:
-      "A large-scale business solution developed under the Zoho Vertical Studio environment, bringing together business workflows, applications, integrations, automation, and supporting systems.",
-    tags: [
-      "Zoho",
-      "CRM",
-      "Creator",
-      "APIs",
-      "Automation",
-      "Xero",
-      "Finance",
-      "Omni Channel",
-      "Marketing Automation",
-      "HTag",
-      "Widget",
-      "Database Management",
-      "Production / Sandbox",
-      "Version Control",
-    ],
-    href: "https://preview.agenttime.au/",
-    external: true,
+    title: "Agent Time Platform",
+    category: "SAAS · PRODUCT DEVELOPMENT",
+    problem:
+      "Real estate buyers agencies needed a purpose-built platform to manage clients, properties, compliance and communications in one place.",
+    whatIDid:
+      "Architected and built a multi-tenant vertical SaaS monorepo with database-per-tenant isolation, RBAC, AES-256-GCM encryption, Xero and Twilio integrations, and GitHub Actions CI. Directed a 5-person team as technical lead and sole codebase owner.",
+    stack: "Next.js 15, TypeScript, Prisma, Neon Postgres, Better Auth, Xero OAuth, Twilio",
   },
   {
     number: "02",
-    title: "Customer Management System",
-    category: "WEB APPLICATION · ZOHO",
-    description:
-      "A React-based customer management application designed to give a sales team a more efficient way to manage customer information and workflow.",
-    tags: [
-      "React",
-      "JavaScript",
-      "Customer Management",
-      "Sales Workflow",
-    ],
-    href: "https://ohosolutions.com/",
-    external: true,
+    title: "Buyers Agency Suite",
+    category: "ZOHO · CRM · VERTICAL STUDIO",
+    problem:
+      "Buyers agencies needed a structured CRM and workflow tool before the custom SaaS platform was built.",
+    whatIDid:
+      "Built and sold a vertical CRM for real estate buyers agencies on Zoho Vertical Studio. Added property data widgets in Zoho CRM as a paid add-on on Zoho Catalyst with credit ledgers.",
+    stack: "Zoho Vertical Studio, Zoho CRM, Zoho Catalyst, Deluge",
   },
   {
     number: "03",
-    title: "You are looking at it.",
+    title: "This Portfolio",
     category: "WEBPAGE · TRUDEV.IN",
-    description:
-      "I love the journey, to be honest. Planning, designing, building, testing, executing, and enjoying what I built is another level of happiness.",
-    tags: [
-      "Front-End",
-      "NextJS",
-      "Learning Curve",
-      "ReactJS",
-      "TypeScript",
-      "JavaScript",
-      "Designing",
-      "Content Writing",
-      "AI",
-    ],
-    href: "",
-    external: false,
+    problem:
+      "Needed a portfolio that shows real work, runs fast, and is easy to maintain without a backend.",
+    whatIDid:
+      "Designed, built and deployed a statically exported Next.js site on GitHub Pages with a custom domain, developer tools, and an Open Graph image generator.",
+    stack: "Next.js, TypeScript, Static Export, GitHub Pages",
   },
 ];
 
 export default function Work() {
-  const [expandedProjects, setExpandedProjects] = useState<string[]>([]);
-
-  const toggleProject = (number: string) => {
-    setExpandedProjects((previous) =>
-      previous.includes(number)
-        ? previous.filter((item) => item !== number)
-        : [...previous, number]
-    );
-  };
-
   return (
     <section
       id="work"
@@ -85,7 +42,7 @@ export default function Work() {
     >
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">06 · SELECTED WORK</p>
+          <p className="section-eyebrow">02 · SELECTED WORK</p>
 
           <h2 id="work-title">
             WORK
@@ -95,71 +52,33 @@ export default function Work() {
         </div>
 
         <div className="work-list">
-          {projects.map((project) => {
-            const isExpanded = expandedProjects.includes(project.number);
-            const detailsId = `work-details-${project.number}`;
+          {projects.map((project) => (
+            <article className="work-item" key={project.number}>
+              <div className="work-index">{project.number}</div>
 
-            return (
-              <article className="work-item" key={project.number}>
-                <div className="work-index">{project.number}</div>
+              <div className="work-details">
+                <h3>{project.title}</h3>
+                <p className="work-category">{project.category}</p>
 
-                <div className="work-details">
-                  <h3>{project.title}</h3>
+                <dl className="work-breakdown">
+                  <div className="work-breakdown-row">
+                    <dt>Problem</dt>
+                    <dd>{project.problem}</dd>
+                  </div>
+                  <div className="work-breakdown-row">
+                    <dt>What I did</dt>
+                    <dd>{project.whatIDid}</dd>
+                  </div>
+                  <div className="work-breakdown-row">
+                    <dt>Stack</dt>
+                    <dd>{project.stack}</dd>
+                  </div>
+                </dl>
+              </div>
 
-                  {isExpanded && (
-                    <div id={detailsId} className="work-expanded-details">
-                      <p className="work-category">{project.category}</p>
-
-                      <p>{project.description}</p>
-
-                      <div className="work-tags">
-                        {project.tags.map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
-                      </div>
-
-                      {project.href && (
-                        <a
-                          className="work-project-link"
-                          href={project.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Visit Project ↗
-                        </a>
-                      )}
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    className="work-toggle"
-                    aria-expanded={isExpanded}
-                    aria-controls={detailsId}
-                    onClick={() => toggleProject(project.number)}
-                  >
-                    {isExpanded ? "Show Less −" : "Read More +"}
-                  </button>
-                </div>
-
-                {project.href ? (
-                  <a
-                    className="work-arrow"
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${project.title} (opens in a new tab)`}
-                  >
-                    ↗
-                  </a>
-                ) : (
-                  <span className="work-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                )}
-              </article>
-            );
-          })}
+              <span className="work-arrow" aria-hidden="true">↗</span>
+            </article>
+          ))}
         </div>
       </div>
     </section>

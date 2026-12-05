@@ -9,7 +9,7 @@ const contactLinks = [
   {
     label: "LINKEDIN",
     title: "Connect on LinkedIn",
-    href: "https://www.linkedin.com/",
+    href: "https://www.linkedin.com/in/amal-dev-anilkumar-295071216",
     external: true,
   },
   {
@@ -35,7 +35,7 @@ export default function Contact() {
     >
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">12 · CONTACT</p>
+          <p className="section-eyebrow">10 · CONTACT</p>
 
           <h2 id="contact-title">
             HAVE A

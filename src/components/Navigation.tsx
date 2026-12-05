@@ -7,31 +7,13 @@ type NavigationProps = {
 };
 
 const navigationItems = [
-  {
-    label: "About",
-    href: "#about",
-  },
-  {
-    label: "Skills",
-    href: "#skills",
-  },
-  {
-    label: "Experience",
-    href: "#experience",
-  },
-  {
-    label: "Clients",
-    href: "#clients",
-  },
-  {
-    label: "Work",
-    href: "#work",
-  },
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Clients", href: "#clients" },
+  { label: "Education", href: "#education" },
   { label: "Tools", href: "#tools" },
-  {
-    label: "Blog",
-    href: "#blog",
-  },
 ];
 
 export default function Navigation({
@@ -80,15 +62,20 @@ export default function Navigation({
             </a>
           ))}
 
-<button
-  type="button"
-  tabIndex={menuOpen ? 0 : -1}
-  onClick={handleContactClick}
->
-  {/* <span>07</span> */}
-  <strong>GET IN TOUCH</strong>
-  {/* <em aria-hidden="true">↗︎</em> */}
-</button>
+          <a
+            href="/Amal_Dev_Anilkumar_Resume.pdf"
+            download
+            className="nav-resume-link"
+          >
+            Resume ↓
+          </a>
+
+          <button
+            type="button"
+            onClick={handleContactClick}
+          >
+            <strong>GET IN TOUCH</strong>
+          </button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -187,7 +174,7 @@ export default function Navigation({
             <div className="mobile-navigation-footer">
               <span>TRUDEV</span>
               <span>
-                SOFTWARE DEVELOPER · INDIA
+                SOLUTIONS ARCHITECT · INDIA
               </span>
             </div>
           </div>
