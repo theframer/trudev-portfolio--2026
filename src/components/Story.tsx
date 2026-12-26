@@ -37,7 +37,7 @@ export default function Story() {
   return (
     <>
       <section className="scene" data-scene aria-label="How I work" style={vars({ "--n": lines.length })}>
-        {stopsAt(0, 0.45, 0.9)}
+        {stopsAt(0, 0.45, 0.8)}
         <div className="scene-pin">
           {lines.map((line, index) => (
             <div className="step" key={index} style={vars({ "--i": index })}>

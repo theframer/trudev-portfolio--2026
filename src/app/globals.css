@@ -4054,7 +4054,7 @@ select:focus-visible {
 /* Home: a story told by scrolling */
 #top { position: relative; z-index: 1; }
 .scene { height: calc(var(--n) * 100svh); }
-.scene-pin { position: sticky; top: 0; display: grid; place-items: center; align-content: center; height: 100svh; overflow: hidden; padding: 0 var(--page-padding); text-align: center; }
+.scene-pin { position: sticky; top: 0; display: grid; place-items: center; align-content: center; height: var(--pin, 100svh); overflow: hidden; padding: 0 var(--page-padding); text-align: center; }
 .step { grid-area: 1 / 1; max-width: 1000px; --t: calc(var(--p, 0) * var(--n) - var(--i)); --o: clamp(0, min(var(--t) * 4, (1 - var(--t)) * 4), 1); opacity: var(--o); filter: blur(calc((1 - var(--o)) * 14px)); transform: translateY(calc((1 - var(--o)) * 40px)); }
 .step:first-child { --o: clamp(0, (1 - var(--t)) * 4, 1); }
 .step:last-child { --o: clamp(0, var(--t) * 4, 1); }
@@ -4280,7 +4280,8 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
   .hello { height: 290svh; }
   .hello .scene-pin { align-content: start; padding-top: 104px; }
   .road { height: calc(var(--n) * 52svh); margin: -180px 0 -70px; }
-  .road .scene-pin { height: 560px; padding-top: 48px; }
+  .road { --pin: 560px; }
+  .road .scene-pin { padding-top: 48px; }
   .road-window { margin-top: 72px; }
   .road ol { height: 320px; min-height: 0; }
 }
@@ -4417,10 +4418,10 @@ button:not(.skills-board button), .nav-mail, .topbar nav > a, .screen-links a { 
   /* One small swipe, one step: short scenes, and the scroll comes to rest on each step. */
   html { scroll-snap-type: y proximity; }
   .scene, .road { position: relative; }
-  .snap { display: block; position: absolute; left: 0; top: calc((100% - 100svh) * var(--at)); width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+  .snap { display: block; position: absolute; left: 0; top: calc((100% - var(--pin, 100svh)) * var(--at)); width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
   .scene { height: 188svh; }
   .hello { height: 150svh; }
-  .road { height: calc(100svh + (var(--n) - 1) * 35svh); }
+  .road { height: calc(var(--pin, 100svh) + (var(--n) - 1) * 35svh); }
   .step { --o: clamp(0, min(var(--t) * 10000 + 1, (1 - var(--t)) * 10000), 1); filter: none; }
   .step:first-child { --o: clamp(0, (1 - var(--t)) * 10000, 1); }
   /* The last line leaves as the greeting comes, so the two never share the screen. */
