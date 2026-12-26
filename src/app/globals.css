@@ -4068,17 +4068,20 @@ select:focus-visible {
 
 /* Namaskaram arrives, stops in the centre, then shrinks into the corner */
 .hello { height: 420svh; }
-.namaskaram { position: relative; margin: -0.55em 0 32px; line-height: 1; white-space: nowrap; font-size: clamp(44px, 9vw, 128px); font-weight: 700; letter-spacing: -0.05em; --a: clamp(0, var(--p, 0) / 0.28, 1); --b: clamp(0, (var(--p, 0) - 0.36) / 0.16, 1); transform-origin: center bottom; transform: translate(calc((1 - var(--a)) * 100vw), calc(var(--lift, 0px) * (1 - var(--b)))) scale(calc(1 - var(--b) * 0.55)); }
-.namaskaram span { display: inline-block; width: 0.14em; height: 0.14em; margin-left: 0.14em; border-radius: 50%; background: var(--accent); animation: bob 0.9s ease-in-out infinite alternate; }
-.namaskaram span:nth-child(2) { animation-delay: 0.15s; }
-.namaskaram span:nth-child(3) { animation-delay: 0.3s; }
+.namaskaram { position: relative; margin: -0.55em 0 32px; line-height: 1; white-space: nowrap; font-size: clamp(33px, 9vw, 128px); font-weight: 700; letter-spacing: -0.05em; --a: clamp(0, var(--p, 0) / 0.28, 1); --b: clamp(0, (var(--p, 0) - 0.56) / 0.12, 1); transform-origin: center bottom; transform: translate(calc((1 - var(--a)) * 100vw), calc(var(--lift, 0px) * (1 - var(--b)))) scale(calc(1 - var(--b) * 0.45)); }
+/* On or off only (no half states), so stopping mid-scroll never leaves a gap; the transitions do the smoothing. */
+.morph { --on: clamp(0, (var(--p, 0) - var(--from)) * 10000, 1); position: relative; display: inline-block; overflow-x: clip; width: calc(0.28em * (1 - var(--on)) + var(--w, 0.28em) * var(--on)); transition: width 0.35s ease; }
+.morph b { display: inline-block; width: max-content; white-space: pre; font-weight: inherit; color: var(--accent); opacity: var(--on); translate: 0 calc((1 - var(--on)) * 0.25em); transition: opacity 0.35s ease-out 0.15s, translate 0.35s ease-out 0.15s; }
+.morph i { position: absolute; left: 0.14em; bottom: 0.16em; width: 0.14em; height: 0.14em; border-radius: 50%; background: var(--accent); opacity: calc(1 - var(--on)); scale: calc(1 - var(--on)); transition: opacity 0.3s ease-out, scale 0.3s ease-out; animation: bob 0.9s ease-in-out infinite alternate; }
+.morph:nth-child(2) i { animation-delay: 0.15s; }
+.morph:nth-child(3) i { animation-delay: 0.3s; }
 @keyframes bob { to { transform: translateY(-0.12em); } }
 .hello { margin-top: -100svh; }
 .hello .scene-pin { padding-top: 80px; }
 .intro { max-width: 760px; }
 #top .intro p { margin: 0 0 20px; }
 .intro p:not(.big) { color: var(--muted); font-size: clamp(16px, 1.6vw, 21px); line-height: 1.6; }
-#top .intro .big { margin-bottom: 32px; font-size: clamp(32px, 4.5vw, 60px); }
+#top .intro .big { margin-bottom: 32px; font-size: clamp(22px, 6.4vw, 60px); white-space: nowrap; }
 .appear { --o: clamp(0, (var(--p, 0) - var(--from)) * 9, 1); opacity: var(--o); transform: translateY(calc((1 - var(--o)) * 48px)); }
 
 /* The career road slides past as you scroll */
@@ -4162,7 +4165,10 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
   .traveller { display: none; }
   .step, .appear { grid-area: auto; opacity: 1; filter: none; transform: none; margin-bottom: 64px; }
   .namaskaram { position: static; transform: none; margin-bottom: 48px; }
-  .namaskaram span, .cards figure { animation: none; }
+  .morph { width: auto; }
+  .morph b { opacity: 1; translate: none; }
+  .morph i { display: none; }
+  .cards figure { animation: none; }
   .ribbon ul { flex-wrap: wrap; flex-shrink: 1; justify-content: center; }
   .ribbon ul[aria-hidden] { display: none; }
   .road ol { flex-direction: column; width: auto; height: auto; transform: none; }
@@ -4254,8 +4260,9 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
   .topbar.is-scrolled nav > a, .topbar.is-scrolled .skills-open { border-radius: 0; background: var(--accent); color: transparent; transform: scaleY(0.08); }
   .menu-button { position: absolute; top: 12px; right: 12px; display: grid; gap: 5px; padding: 8px; border: 0; background: none; cursor: pointer; pointer-events: none; visibility: hidden; transition: visibility 0s 0.2s; }
   .menu-button span { width: 24px; height: 2px; background: var(--foreground); transform: scaleX(0); transform-origin: right; transition: transform 0.2s; }
-  .mail-button { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--foreground); pointer-events: auto; transition: right 0.3s ease; }
-  .topbar.is-scrolled .mail-button { right: 56px; }
+  /* The tabs fold into both the menu button and this icon, so it arrives with the hamburger. */
+  .mail-button { position: absolute; top: 8px; right: 56px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--foreground); pointer-events: none; visibility: hidden; opacity: 0; scale: 0.4; transition: opacity 0.2s, scale 0.2s, visibility 0s 0.2s; }
+  .topbar.is-scrolled .mail-button { pointer-events: auto; visibility: visible; opacity: 1; scale: 1; transition: opacity 0.25s ease 0.55s, scale 0.25s ease 0.55s, visibility 0s 0.55s; }
   .topbar.is-scrolled .menu-button { pointer-events: auto; visibility: visible; transition-delay: 0s; }
   .topbar.is-scrolled .menu-button span { transform: scaleX(1); transition-delay: 0.55s; }
   .topbar.is-scrolled .menu-button span:nth-child(2) { transition-delay: 0.63s; }
@@ -4369,3 +4376,8 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
 
 /* Button labels stay on one line */
 button:not(.skills-board button), .nav-mail, .topbar nav > a, .screen-links a { white-space: nowrap; }
+
+/* Arrival: the opening words come into focus. "backwards" hands control back to the scroll styles afterwards. */
+@keyframes blur-in { from { opacity: 0; filter: blur(14px); } }
+.step h1, .topbar-logo, .topbar nav > a, .skills-open { animation: blur-in 1.4s ease-out 0.1s backwards; }
+@media (prefers-reduced-motion: reduce) { .step h1, .topbar-logo, .topbar nav > a, .skills-open { animation: none; } }

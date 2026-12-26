@@ -82,7 +82,7 @@ export default function ContactForm({ onClose }: ContactFormProps) {
               </h2>
 
               <p>
-              Have a question or want to discuss a project?
+              One question costs nothing. Ask, and see if I can help.
               </p>
             </div>
 

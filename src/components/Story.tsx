@@ -45,15 +45,22 @@ export default function Story() {
       <section className="hello" data-scene aria-label="Who I am">
         <span id="about" className="hello-end" />
         <div className="scene-pin">
+          {/* As you scroll, each of the three dots turns into the next piece of ", I'm a". */}
           <p className="namaskaram" data-lift>
-            Namaskaram<span /><span /><span />
+            Namaskaram
+            {[",", " I'm", " a"].map((word, index) => (
+              <span className="morph" key={word} style={vars({ "--from": 0.32 + index * 0.08 })}>
+                <b data-word>{word}</b>
+                <i aria-hidden="true" />
+              </span>
+            ))}
           </p>
           <div className="intro">
-            <p className="big appear" style={vars({ "--from": 0.45 })}>
-              I'm a Forward Deployed <em>Engineer</em>.
+            <p className="big appear" style={vars({ "--from": 0.64 })}>
+              Forward Deployed Engineer.
             </p>
             {intro.map((text, index) => (
-              <p className="appear" key={text} style={vars({ "--from": 0.55 + index * 0.1 })}>
+              <p className="appear" key={text} style={vars({ "--from": 0.72 + index * 0.07 })}>
                 {text}
               </p>
             ))}

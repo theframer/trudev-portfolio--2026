@@ -53,6 +53,11 @@ export default function ScrollScenes() {
         scene.style.setProperty("--p", Math.min(1, Math.max(0, progress)).toFixed(3));
       });
     };
+    // The width each dot grows to when it turns into its word.
+    const widths = () =>
+      document.querySelectorAll<HTMLElement>("[data-word]").forEach((word) => {
+        word.parentElement?.style.setProperty("--w", `${word.offsetWidth}px`);
+      });
     // How far each [data-lift] element sits above the middle of its pinned screen.
     const measure = () =>
       document.querySelectorAll<HTMLElement>("[data-lift]").forEach((el) => {
@@ -61,7 +66,12 @@ export default function ScrollScenes() {
       });
     update();
     measure();
-    document.fonts.ready.then(measure);
+    widths();
+    document.fonts.ready.then(() => {
+      measure();
+      widths();
+    });
+    window.addEventListener("resize", widths);
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -69,6 +79,7 @@ export default function ScrollScenes() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", widths);
     };
   }, []);
 
