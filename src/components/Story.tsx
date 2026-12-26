@@ -28,6 +28,13 @@ const how = [
   ["Stay", "Onboarding · Demos · Training · Handover · Support", "Until people can use it."],
 ];
 
+// Marker-pen 1, 2, 3 that draw themselves as each step arrives.
+const numerals = [
+  "M10 28C22 22 32 13 40 6C36 32 35 62 37 92M12 93C28 90 42 91 52 94",
+  "M12 24C17 4 49 2 48 26C47 48 20 66 12 92C28 89 42 90 54 93",
+  "M12 14C27 3 49 7 46 25C44 39 32 46 22 48C42 44 53 60 49 76C44 96 23 99 9 89",
+];
+
 const vars = (values: Record<string, number>) => values as CSSProperties;
 
 // Touch screens only: where one swipe comes to rest, as progress through the scene.
@@ -73,9 +80,14 @@ export default function Story() {
             <ol className="how">
               {how.map(([title, who, line], index) => (
                 <li className="appear" key={title} style={vars({ "--from": 0.72 + index * 0.07 })}>
-                  <h3>{title}</h3>
-                  <p>{who}</p>
-                  <p>{line}</p>
+                  <svg viewBox="0 0 64 100" aria-hidden="true">
+                    <path pathLength={1} d={numerals[index]} />
+                  </svg>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{who}</p>
+                    <p>{line}</p>
+                  </div>
                 </li>
               ))}
             </ol>
