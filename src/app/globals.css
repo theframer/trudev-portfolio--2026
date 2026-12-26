@@ -4280,7 +4280,8 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
   .hello { height: 290svh; }
   .hello .scene-pin { align-content: start; padding-top: 104px; }
   .road { height: calc(var(--n) * 52svh); margin: -180px 0 -70px; }
-  .road .scene-pin { height: 520px; padding-top: 48px; }
+  .road .scene-pin { height: 560px; padding-top: 48px; }
+  .road-window { margin-top: 72px; }
   .road ol { height: 320px; min-height: 0; }
 }
 
@@ -4407,3 +4408,22 @@ button:not(.skills-board button), .nav-mail, .topbar nav > a, .screen-links a { 
 .custom-cursor { inset: auto; margin: 0; padding: 0; border: 0; overflow: visible; }
 :root[data-theme="light"] :is(.toolkit, .road) img { filter: invert(1) hue-rotate(180deg); }
 :root[data-theme="light"] .toolkit img:is([src$="verticalstudio.svg"], [src$="mcp.png"]) { filter: brightness(0); }
+
+/* Phones and tablets: text tied to the finger trembles, so each step fades up on its own time.
+   Scrolling only picks which step shows (the x10000 turns progress into on or off). */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .step { --o: clamp(0, min(var(--t) * 10000 + 1, (1 - var(--t)) * 10000), 1); filter: none; }
+  .step:first-child { --o: clamp(0, (1 - var(--t)) * 10000, 1); }
+  .step:last-child { --o: clamp(0, var(--t) * 10000 + 1, 1); }
+  .appear { --o: clamp(0, (var(--p, 0) - var(--from)) * 10000, 1); }
+  /* The incoming one waits for the outgoing one to leave. */
+  .step, .appear { transition: opacity 0.35s ease calc(var(--o) * 0.15s), transform 0.35s ease calc(var(--o) * 0.15s); }
+  .namaskaram { --a: clamp(0, (var(--p, 0) - 0.02) * 10000, 1); --b: clamp(0, (var(--p, 0) - 0.58) * 10000, 1); opacity: var(--a); transform: translateY(calc(var(--lift, 0px) * (1 - var(--b)) + (1 - var(--a)) * 40px)) scale(calc(1 - var(--b) * 0.45)); transition: opacity 0.4s ease, transform 0.5s ease; }
+  @supports (width: round(1px, 1px)) {
+    /* The road moves one stop at a time. */
+    .road { --q: round(var(--p, 0) * (var(--n) - 1), 1); }
+    .road ol { transform: translateX(calc(50vw - var(--stop) / 2 - var(--q) * var(--stop))); transition: transform 0.5s ease; }
+    .road li { --d: calc(var(--q) - var(--i)); transition: opacity 0.4s ease, translate 0.4s ease, scale 0.4s ease; }
+    .traveller { top: calc(50% - 12% * cos(var(--q) * 180deg) - 8px); transition: top 0.5s ease; }
+  }
+}

@@ -1,4 +1,4 @@
-const OFFLINE_CACHE = "trudev-offline-v1";
+const OFFLINE_CACHE = "trudev-offline-v2";
 const OFFLINE_PAGE = "/offline.html";
 
 self.addEventListener("install", (event) => {
