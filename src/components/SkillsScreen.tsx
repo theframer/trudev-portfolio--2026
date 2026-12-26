@@ -76,7 +76,7 @@ export default function SkillsScreen() {
               {q && !found && (
                 <>
                   Not listed here.{" "}
-                  <a href="mailto:hello@trudev.in?subject=Skill%20question">Ask me about it</a>
+                  <a href="mailto:amaldevanil129@gmail.com?subject=Skill%20question">Ask me about it</a>
                 </>
               )}
             </p>

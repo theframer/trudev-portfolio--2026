@@ -21,6 +21,7 @@ export default function ContactPage() {
   return (
     <main className="tool-seo-content" id="main">
       <div>
+        <p><a href="/">&larr; TRUDEV home</a></p>
         <p className="section-eyebrow">CONTACT</p>
         <h1>Contact</h1>
         <p>

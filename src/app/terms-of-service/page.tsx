@@ -23,6 +23,7 @@ export default function TermsOfServicePage() {
   return (
     <main className="tool-seo-content" id="main">
       <div>
+        <p><a href="/">&larr; TRUDEV home</a></p>
         <p className="section-eyebrow">LEGAL</p>
         <h1>Terms of Service</h1>
         <p>

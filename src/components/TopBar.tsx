@@ -23,7 +23,7 @@ export default function TopBar() {
         TRUDEV
       </a>
       {/* Phones and tablets: always there, opens the visitor's own mail app. */}
-      <a className="mail-button" href="mailto:hello@trudev.in" aria-label="Email me">
+      <a className="mail-button" href="mailto:amaldevanil129@gmail.com" aria-label="Email me">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m3 7 9 6 9-6" />
@@ -49,7 +49,7 @@ export default function TopBar() {
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
         {/* Desktop only: smaller screens have the envelope icon instead. */}
-        <a className="nav-mail" href="mailto:hello@trudev.in">Email me</a>
+        <a className="nav-mail" href="mailto:amaldevanil129@gmail.com">Email me</a>
       </nav>
     </header>
   );

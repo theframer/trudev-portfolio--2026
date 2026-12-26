@@ -3,7 +3,7 @@ const contactLinks = [
   {
     label: "EMAIL",
     title: "Send me an email",
-    href: "mailto:hello@trudev.in?subject=Project%20Enquiry",
+    href: "mailto:amaldevanil129@gmail.com?subject=Project%20Enquiry",
     external: false,
   },
   {

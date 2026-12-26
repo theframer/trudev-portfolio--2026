@@ -23,6 +23,7 @@ export default function PrivacyPolicyPage() {
   return (
     <main className="tool-seo-content" id="main">
       <div>
+        <p><a href="/">&larr; TRUDEV home</a></p>
         <p className="section-eyebrow">LEGAL</p>
         <h1>Privacy Policy</h1>
         <p>

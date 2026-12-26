@@ -2,7 +2,7 @@ export const site = {
   name: "Amal Dev Anilkumar",
   brand: "TRUDEV",
   location: "India",
-  email: "hello@trudev.in",
+  email: "amaldevanil129@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/amal-dev-anilkumar-295071216",
     github: "https://github.com/theframer",
