@@ -4,7 +4,7 @@ import { useRef } from "react";
 import useLoopScroll from "@/components/useLoopScroll";
 
 const certificates = [
-  ["Zoho CRM Certified Administrator", "Credential ID: bck3BiC3um"],
+  ["Zoho CRM Administrator, certified 2023", "Credential ID: bck3BiC3um"],
   ["Generative AI Mastermind", "Outskill"],
   ["Node.js Essential Training", "LinkedIn Learning"],
   ["Agile Foundations", "LinkedIn Learning"],

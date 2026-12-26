@@ -34,7 +34,7 @@ export const experience = [
 export const clients = ["Australian Businesses", "Technology Teams", "Marketing Teams", "Finance Teams", "Sales Teams", "Founders", "CEOs & Leadership", "Small Businesses"];
 
 export const achievements = [
-  ["01", "Zoho CRM Certified Administrator", "Professional certification demonstrating structured knowledge of Zoho CRM administration."],
+  ["01", "Zoho CRM Administrator, certified 2023", "Professional certification demonstrating structured knowledge of Zoho CRM administration."],
   ["02", "Zoho Premium Partner Developer", "Experience working within a Zoho partner environment on real business solutions."],
   ["03", "4+ Years of Building", "A career shaped by software development, business systems, client work, experimentation, and continuous learning."],
   ["04", "Builder Beyond One Stack", "Work spanning Zoho, web applications, APIs, automation, data, integrations, and business processes."]
