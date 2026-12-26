@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function CustomCursor() {
   const [position, setPosition] = useState({
@@ -11,8 +11,20 @@ export default function CustomCursor() {
   const [isHovering, setIsHovering] = useState(false);
   const [hasMoved, setHasMoved] = useState(false);
 
+  const dot = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
+    // A modal dialog sits above every z-index, so the dot is a popover, re-shown to stay on top.
+    let above: Element | null = null;
+    dot.current?.showPopover?.();
+
     function handleMouseMove(event: MouseEvent) {
+      const dialog = document.querySelector("dialog[open]");
+      if (dialog !== above) {
+        above = dialog;
+        dot.current?.hidePopover?.();
+        dot.current?.showPopover?.();
+      }
       setHasMoved(true);
       setPosition({
         x: event.clientX,
@@ -35,6 +47,8 @@ export default function CustomCursor() {
 
   return (
     <div
+      ref={dot}
+      popover="manual"
       className={`custom-cursor ${
         hasMoved ? "custom-cursor-visible" : ""
       } ${

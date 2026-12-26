@@ -14,8 +14,11 @@ export default function ScrollScenes() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     const size = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      // A phone's address bar resizes the window mid-scroll: clearing the canvas then would flash.
+      if (canvas.width !== window.innerWidth || canvas.height < window.innerHeight) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
       if (still) draw(0);
     };
     const draw = (time: number) => {
@@ -45,8 +48,8 @@ export default function ScrollScenes() {
 
   useEffect(() => {
     const scenes = document.querySelectorAll<HTMLElement>("[data-scene]");
+    // Scenes only: a variable on the root would restyle the whole page on every scroll.
     const update = () => {
-      document.documentElement.style.setProperty("--scroll", `${window.scrollY}`);
       scenes.forEach((scene) => {
         const { top, height } = scene.getBoundingClientRect();
         const progress = -top / Math.max(1, height - window.innerHeight);

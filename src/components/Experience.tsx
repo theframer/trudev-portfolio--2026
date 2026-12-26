@@ -16,7 +16,7 @@ const experiences = [
     moreBullets: [
       "Built and sold a vertical CRM for buyers agencies on Zoho Vertical Studio and onboarded all six initial agencies.",
       "Built a contract workflow that cut estimated preparation time from about 10 minutes to about one.",
-      "Architected Agent Time OS, a credit-metered AI agent product.",
+      "Architected a credit-metered AI agent product.",
       "Built three property data widgets on Zoho Catalyst, plus Xero, Zoho Books, Twilio and Amazon SES integrations.",
       "Led demos and webinars, including email campaigns and prospect follow-up.",
     ],

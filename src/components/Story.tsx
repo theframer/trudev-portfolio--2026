@@ -22,7 +22,7 @@ const stops = [
 ];
 
 const intro = [
-  "I'm Amal Dev Anilkumar, Dev to the business owners I work with.",
+  "I'm Amal Dev Anilkumar, a software engineer. The business owners I work with call me Dev.",
   "I work closely with business owners, founders and users deciding what to build, or improving what they have built. I turn their ideas and pain points into clear architecture, build it end to end, review the solution and manage the release.",
   "I stay through onboarding, demos and support, because the work is only done when it helps the people using it.",
 ];
