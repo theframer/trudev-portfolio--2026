@@ -23,8 +23,8 @@ export default function About() {
           <div className="about-introduction">
             <p className="about-lead">
               I&apos;m <span className="about-name">Amal Dev Anilkumar</span>, a
-              forward deployed engineer and solution architect from Alappuzha
-              with 4+ years in SaaS and the Zoho ecosystem.
+              forward deployed engineer and solution architect from Alappuzha,
+              Kerala (Keralam), with 4+ years in SaaS and the Zoho ecosystem.
             </p>
 
             <div className="about-text">

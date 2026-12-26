@@ -114,7 +114,7 @@ export default function RootLayout({
                 address: {
                   "@type": "PostalAddress",
                   addressLocality: "Alappuzha",
-                  addressRegion: "Kerala",
+                  addressRegion: "Kerala (Keralam)",
                   addressCountry: "IN",
                 },
                 sameAs: [
