@@ -21,6 +21,7 @@ export default function DataDeletionPage() {
   return (
     <main className="tool-seo-content" id="main">
       <div>
+        <p><a href="/">&larr; TRUDEV home</a></p>
         <p className="section-eyebrow">LEGAL</p>
         <h1>Data Deletion</h1>
         <p>
