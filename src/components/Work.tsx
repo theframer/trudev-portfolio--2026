@@ -1,86 +1,102 @@
-"use client";
+import Image from "next/image";
+import Certificates from "@/components/Certificates";
+import CountUp from "@/components/CountUp";
+import Ribbon from "@/components/Ribbon";
+import ZohoCloud from "@/components/ZohoCloud";
+import crm1 from "@/assets/images/work/crm-1.webp";
+import crm9 from "@/assets/images/work/crm-9.webp";
+import suite2 from "@/assets/images/work/suite-2.webp";
+import suite4 from "@/assets/images/work/suite-4.webp";
+import os2 from "@/assets/images/work/os-2.webp";
+import os3 from "@/assets/images/work/os-3.webp";
 
 const projects = [
   {
-    number: "01",
-    title: "Agent Time Platform",
-    category: "SAAS · PRODUCT DEVELOPMENT",
-    problem:
-      "Real estate buyers agencies needed a purpose-built platform to manage clients, properties, compliance and communications in one place.",
-    whatIDid:
-      "Architected and built a multi-tenant vertical SaaS monorepo with database-per-tenant isolation, RBAC, AES-256-GCM encryption, Xero and Twilio integrations, and GitHub Actions CI. Directed a 5-person team as technical lead and sole codebase owner.",
-    stack: "Next.js 15, TypeScript, Prisma, Neon Postgres, Better Auth, Xero OAuth, Twilio",
+    when: "Most recent",
+    title: "A multi-tenant CRM",
+    text: "My own design, from the first diagram to the release, built and brought to life by the team I led, using current industry frameworks and tools.",
+    shots: [
+      [crm1, "Properties"],
+      [crm9, "Task board"],
+    ],
   },
   {
-    number: "02",
-    title: "Buyers Agency Suite",
-    category: "ZOHO · CRM · VERTICAL STUDIO",
-    problem:
-      "Buyers agencies needed a structured CRM and workflow tool before the custom SaaS platform was built.",
-    whatIDid:
-      "Built and sold a vertical CRM for real estate buyers agencies on Zoho Vertical Studio. Added property data widgets in Zoho CRM as a paid add-on on Zoho Catalyst with credit ledgers.",
-    stack: "Zoho Vertical Studio, Zoho CRM, Zoho Catalyst, Deluge",
+    when: "Before that",
+    title: "A buyers agency suite on Zoho",
+    text: "An industry product built on Zoho Vertical Studio, with custom widgets, client scripts, workflows, Catalyst and the outside tools a team already uses.",
+    shots: [
+      [suite2, "Property detail"],
+      [suite4, "WhatsApp and SMS"],
+    ],
   },
   {
-    number: "03",
-    title: "This Portfolio",
-    category: "WEBPAGE · TRUDEV.IN",
-    problem:
-      "Needed a portfolio that shows real work, runs fast, and is easy to maintain without a backend.",
-    whatIDid:
-      "Designed, built and deployed a statically exported Next.js site on GitHub Pages with a custom domain, developer tools, and an Open Graph image generator.",
-    stack: "Next.js, TypeScript, Static Export, GitHub Pages",
+    when: "Alongside",
+    title: "Agent Time OS",
+    text: "A service built in parallel: AI agents that take on daily jobs, and ask first when it matters. Built with n8n and VAPI.",
+    shots: [
+      [os3, "AI manager and jobs"],
+      [os2, "Floating chat"],
+    ],
   },
+] as const;
+
+const facts = [
+  ["30+", "projects delivered, international and domestic"],
+  ["7", "major builds"],
+  ["10+", "industries"],
 ];
 
 export default function Work() {
   return (
-    <section
-      id="work"
-      className="content-section work-section"
-      aria-labelledby="work-title"
-    >
-      <div className="section-container">
-        <div className="section-intro">
-          <p className="section-eyebrow">02 · SELECTED WORK</p>
+    <>
+      <section className="screen" id="work" aria-labelledby="work-title">
+        <h2 id="work-title" className="reveal" data-reveal>
+          With these skills, here is what I have <em>done</em>.
+        </h2>
+      </section>
 
-          <h2 id="work-title">
-            WORK
-            <br />
-            WITH PROOF.
-          </h2>
+      <Ribbon />
+
+      {projects.map((project) => (
+        <section className="project" key={project.title} id={project === projects[0] ? "projects" : undefined}>
+          <div className="project-head reveal" data-reveal>
+            <p className="when">{project.when}</p>
+            <h2>{project.title}</h2>
+            <p className="note">{project.text}</p>
+          </div>
+          <div className="cards">
+            {project.shots.map(([shot, name]) => (
+              <figure key={name}>
+                <figcaption>{name}</figcaption>
+                <Image src={shot} alt={`${project.title}: ${name}`} sizes="(max-width: 1100px) 90vw, 800px" />
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section className="screen" aria-labelledby="zoho-title">
+        <div className="reveal" data-reveal>
+          <p className="when">My first domain</p>
+          <h2 id="zoho-title">Zoho.</h2>
+          <p className="note">
+            A cloud software platform, much like Salesforce, if Zoho is new to
+            you. I worked with Zoho Partners, including Premium Partners,
+            building automations and connecting it to accounting, communication
+            and other business tools.
+          </p>
+          <ul className="facts">
+            {facts.map(([number, label]) => (
+              <li key={label}>
+                <strong><CountUp value={number} /></strong>
+                {label}
+              </li>
+            ))}
+          </ul>
+          <ZohoCloud />
+          <Certificates />
         </div>
-
-        <div className="work-list">
-          {projects.map((project) => (
-            <article className="work-item" key={project.number}>
-              <div className="work-index">{project.number}</div>
-
-              <div className="work-details">
-                <h3>{project.title}</h3>
-                <p className="work-category">{project.category}</p>
-
-                <dl className="work-breakdown">
-                  <div className="work-breakdown-row">
-                    <dt>Problem</dt>
-                    <dd>{project.problem}</dd>
-                  </div>
-                  <div className="work-breakdown-row">
-                    <dt>What I did</dt>
-                    <dd>{project.whatIDid}</dd>
-                  </div>
-                  <div className="work-breakdown-row">
-                    <dt>Stack</dt>
-                    <dd>{project.stack}</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <span className="work-arrow" aria-hidden="true">↗</span>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

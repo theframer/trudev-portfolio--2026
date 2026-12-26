@@ -14,20 +14,15 @@ export default function Education() {
     >
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">07 · EDUCATION</p>
 
-          <h2 id="education-title">
-            WHERE THE
-            <br />
-            JOURNEY STARTED.
-          </h2>
+          <h2 id="education-title">EDUCATION</h2>
         </div>
 
         <div className="education-content">
           <div className="education-details">
             <div className="education-note">
               <span>B.Sc. Computer Science</span>
-              <p>University of Kerala, Alappuzha · 2018 to 2022</p>
+              <p>University of Kerala, Alappuzha, 2018 to 2022</p>
             </div>
 
             <div
@@ -54,7 +49,7 @@ export default function Education() {
               aria-controls="education-story"
               onClick={() => setIsExpanded((current) => !current)}
             >
-              {isExpanded ? "Close −" : "Read the story +"}
+              {isExpanded ? "Close" : "Read the story"}
             </button>
           </div>
         </div>

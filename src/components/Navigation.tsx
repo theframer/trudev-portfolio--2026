@@ -7,12 +7,8 @@ type NavigationProps = {
 };
 
 const navigationItems = [
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Clients", href: "#clients" },
-  { label: "Education", href: "#education" },
+  { label: "Story", href: "#story" },
+  { label: "Run a deal", href: "#work" },
   { label: "Tools", href: "#tools" },
 ];
 
@@ -67,7 +63,7 @@ export default function Navigation({
             download
             className="nav-resume-link"
           >
-            Resume ↓
+            Resume
           </a>
 
           <button
@@ -132,20 +128,11 @@ export default function Navigation({
                       handleNavigation
                     }
                   >
-                    <span>
-                      {String(index + 1).padStart(
-                        2,
-                        "0"
-                      )}
-                    </span>
 
                     <strong>
                       {item.label}
                     </strong>
 
-                    <em aria-hidden="true">
-                      ↗︎
-                    </em>
                   </a>
                 )
               )}
@@ -159,22 +146,16 @@ export default function Navigation({
                   handleContactClick
                 }
               >
-                <span>
-                  {String(navigationItems.length + 1).padStart(2, "0")}
-                </span>
                 <strong>Ping Me
                 </strong>
 
-                <em aria-hidden="true">
-                  ↗︎
-                </em>
               </button>
             </div>
 
             <div className="mobile-navigation-footer">
               <span>TRUDEV</span>
               <span>
-                SOLUTIONS ARCHITECT · INDIA
+                FORWARD DEPLOYED ENGINEER, INDIA
               </span>
             </div>
           </div>

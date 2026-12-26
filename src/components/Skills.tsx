@@ -3,98 +3,18 @@
 import { useState } from "react";
 
 const skillGroups = [
-  {
-    number: "01",
-    title: "SAAS & ARCHITECTURE",
-    skills: [
-      "Multi-Tenant SaaS",
-      "Database per Tenant (Neon)",
-      "Prisma",
-      "Node.js",
-      "pnpm Monorepo",
-      "Turborepo",
-      "Webhooks",
-    ],
-  },
-  {
-    number: "02",
-    title: "FRONTEND & LANGUAGES",
-    skills: [
-      "Next.js",
-      "TypeScript",
-      "React",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "SQL",
-      "Python (basic)",
-    ],
-  },
-  {
-    number: "03",
-    title: "SECURITY",
-    skills: [
-      "Better Auth",
-      "OAuth 2.0",
-      "RBAC",
-      "TOTP 2FA",
-      "AES-256-GCM",
-      "Audit Logging",
-    ],
-  },
-  {
-    number: "04",
-    title: "INTEGRATIONS",
-    skills: [
-      "REST",
-      "SOAP",
-      "MCP",
-      "Postman",
-      "Xero OAuth",
-      "Twilio",
-    ],
-  },
-  {
-    number: "05",
-    title: "ZOHO",
-    skills: [
-      "CRM",
-      "Deluge",
-      "Creator",
-      "Desk",
-      "Analytics",
-      "Catalyst",
-      "MCP",
-      "Vertical Studio",
-      "Books",
-      "Forms",
-    ],
-  },
-  {
-    number: "06",
-    title: "AI & AUTOMATION",
-    skills: [
-      "VAPI",
-      "n8n",
-      "Claude Code",
-      "Google Antigravity",
-      "LM Studio",
-    ],
-  },
-  {
-    number: "07",
-    title: "DELIVERY",
-    skills: [
-      "Git",
-      "GitHub",
-      "VS Code",
-      "Vercel",
-      "GitHub Actions CI",
-      "Requirements Analysis",
-      "Business Process Design",
-    ],
-  },
-];
+  ["FORWARD DEPLOYED", "Requirements Analysis", "Solution Design", "Client Onboarding", "Product Demos", "Release Management", "Business Process Design"],
+  ["SOLUTION ARCHITECTURE", "Multi-Tenant SaaS", "Database per Tenant", "Database Modeling", "RBAC", "OAuth 2.0", "Better Auth", "TOTP 2FA", "AES-256-GCM", "Audit Logging"],
+  ["FULL STACK", "TypeScript", "Next.js", "React", "Node.js", "PostgreSQL", "JavaScript", "Prisma", "HTML5", "CSS3", "SQL", "Python (basic)"],
+  ["ZOHO", "CRM", "Deluge", "Creator", "Catalyst", "Vertical Studio", "Books", "Desk", "Analytics", "Forms", "Meeting", "Bookings", "Social", "LeadChain", "Client Scripts", "Marketing Automation"],
+  ["AI SOLUTIONS", "MCP", "Zoho Zia Agents", "VAPI", "n8n", "LLM Orchestration", "Claude Code", "Google Antigravity", "LM Studio"],
+  ["INTEGRATIONS", "REST", "SOAP", "Webhooks", "Xero", "Twilio", "MYOB", "Sage X3", "Amazon SES", "Postman"],
+  ["DELIVERY TOOLS", "Git", "GitHub", "GitHub Actions CI", "Vercel", "pnpm Monorepo", "Turborepo", "VS Code"],
+].map(([title, ...skills], index) => ({
+  number: String(index + 1).padStart(2, "0"),
+  title,
+  skills,
+}));
 
 export default function Skills() {
   const [expandedGroups, setExpandedGroups] = useState<string[]>([]);
@@ -115,13 +35,8 @@ export default function Skills() {
     >
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">04 · SKILLS</p>
 
-          <h2 id="skills-title">
-            WHAT I
-            <br />
-            WORK WITH.
-          </h2>
+          <h2 id="skills-title">SKILLS</h2>
         </div>
 
         <div className="skills-grid">
@@ -133,7 +48,6 @@ export default function Skills() {
 
             return (
               <article className="skill-group" key={group.number}>
-                <span className="skill-number">{group.number}</span>
 
                 <h3>{group.title}</h3>
 
@@ -150,10 +64,7 @@ export default function Skills() {
                     aria-expanded={isExpanded}
                     onClick={() => toggleGroup(group.number)}
                   >
-                    {isExpanded ? "Show Less" : "Show All Skills"}
-                    <span aria-hidden="true">
-                      {isExpanded ? " ↑" : " ↓"}
-                    </span>
+                    {isExpanded ? "Show less" : "Show all skills"}
                   </button>
                 )}
               </article>

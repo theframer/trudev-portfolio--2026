@@ -1,126 +1,72 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 
 import ContactForm from "@/components/ContactForm";
 import CustomCursor from "@/components/CustomCursor";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import Achievements from "@/components/Achievements";
-import Clients from "@/components/Clients";
-import Experience from "@/components/Experience";
+import ScrollScenes from "@/components/ScrollScenes";
+import TopBar from "@/components/TopBar";
+import ThemeToggle from "@/components/ThemeToggle";
+import ScrollArrow from "@/components/ScrollArrow";
+import Story from "@/components/Story";
 import Work from "@/components/Work";
-import Tools from "@/components/Tools";
-import Education from "@/components/Education";
-import Personal from "@/components/Personal";
-import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import SecretCode from "@/components/SecretCode";
-import secretKey from "@/assets/icons/secret-key.svg";
+
+const CONTACT_PROMPT_SESSION_KEY = "trudev-contact-prompt-shown";
 
 export default function Home() {
   const [showContact, setShowContact] = useState(false);
-  const [showSecret, setShowSecret] = useState(false);
-  const [isAtBottom, setIsAtBottom] = useState(false);
 
-
+  // The contact form offers itself once per visit, five seconds in.
   useEffect(() => {
-    function handleScroll() {
-      const scrollPosition = window.scrollY + window.innerHeight;
-      const pageHeight = document.documentElement.scrollHeight;
-
-      setIsAtBottom(scrollPosition >= pageHeight - 10);
+    try {
+      if (window.sessionStorage.getItem(CONTACT_PROMPT_SESSION_KEY)) return;
+    } catch {
+      // Still show the form when browser storage is blocked.
     }
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const timer = window.setTimeout(() => {
+      setShowContact(true);
+      try {
+        window.sessionStorage.setItem(CONTACT_PROMPT_SESSION_KEY, "1");
+      } catch {}
+    }, 5000);
+    return () => window.clearTimeout(timer);
   }, []);
-
-  function handlePageNavigation() {
-    window.scrollTo({
-      top: isAtBottom ? 0 : document.documentElement.scrollHeight,
-      behavior: "smooth",
-    });
-  }
-
-  function openContactForm() {
-    setShowContact(true);
-  }
-
-  function closeContactForm() {
-    setShowContact(false);
-  }
 
   return (
     <>
       <CustomCursor />
-
       <RevealOnScroll />
 
-      <Navigation
-        onContactClick={openContactForm}
-      />
+      <ScrollScenes />
+      <TopBar />
 
       <main id="top">
-        <Hero />
-        <About />
+        <Story />
         <Work />
-        <Experience />
-        <Skills />
-        <Achievements />
-        <Clients />
-        <Education />
-        <Tools />
-        <Personal />
-        <Contact />
+
+        <section className="screen" id="contact" aria-labelledby="say-hello">
+          <h2 id="say-hello">Say hello.</h2>
+          <p className="screen-links">
+            <a href="mailto:hello@trudev.in?subject=Project%20Enquiry">Email</a>
+            <a href="https://www.linkedin.com/in/amal-dev-anilkumar-295071216" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/theframer" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="/Amal_Dev_Anilkumar_Resume.pdf" download>Resume</a>
+          </p>
+          <p className="screen-role" id="tools">
+            Free tools: <a href="/tools/invoice-generator/">Invoice generator</a>,{" "}
+            <a href="/tools/pdf-editor/">PDF editor</a>,{" "}
+            <a href="/og-generator/">OG tag generator</a>
+          </p>
+        </section>
       </main>
 
       <Footer />
+      <ThemeToggle />
+      <ScrollArrow />
 
-      <button
-  type="button"
-  className="secret-button"
-  onClick={() => setShowSecret(true)}
-  aria-label="Open secret code"
-  title="Secret"
->
-  <Image
-    src={secretKey}
-    width={21}
-    height={21}
-    alt=""
-    aria-hidden="true"
-  />
-</button>
-
-      <button
-        type="button"
-        className="top-button"
-        onClick={handlePageNavigation}
-        aria-label={isAtBottom ? "Back to top" : "Go to bottom"}
-      >
-        {isAtBottom ? "↑︎" : "↓︎"}
-      </button>
-
-      {showContact && (
-        <ContactForm
-          onClose={closeContactForm}
-        />
-      )}
-      {showSecret && (
-  <SecretCode
-    onClose={() => setShowSecret(false)}
-  />
-)}
+      {showContact && <ContactForm onClose={() => setShowContact(false)} />}
     </>
   );
 }

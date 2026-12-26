@@ -7,14 +7,29 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Amal Dev Anilkumar | Solutions Architect & Full Stack Developer",
+    default: "Amal Dev Anilkumar | Forward Deployed Engineer & Zoho Developer",
     template: "%s | TRUDEV",
   },
 
   description:
-    "Solutions architect and full stack developer with 4+ years in multi-tenant SaaS, Zoho, integrations and AI agent workflows.",
+    "Forward deployed engineer, Zoho developer and SaaS full stack developer from India. Open to remote full-time, part-time, contract and freelance work.",
 
   applicationName: "TRUDEV",
+
+  keywords: [
+    "Forward Deployed Engineer",
+    "Solution Architect",
+    "Full Stack Developer",
+    "Software Developer",
+    "SaaS Developer",
+    "Zoho Developer",
+    "Freelance Zoho Developer",
+    "Zoho CRM Consultant",
+    "AI Integration Developer",
+    "Next.js Developer",
+    "Remote Developer India",
+    "Contract Developer",
+  ],
 
   authors: [
     {
@@ -48,27 +63,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Amal Dev Anilkumar | Solutions Architect & Full Stack Developer",
+    title: "Amal Dev Anilkumar | Forward Deployed Engineer & Zoho Developer",
     description:
-      "Solutions architect and full stack developer with 4+ years in multi-tenant SaaS, Zoho, integrations and AI agent workflows.",
+      "Forward deployed engineer, Zoho developer and SaaS full stack developer from India. Open to remote full-time, part-time, contract and freelance work.",
     siteName: "TRUDEV",
     locale: "en_IN",
-    images: [
-      {
-        url: "/opengraph-image?d8b23af9237d0bd8",
-        width: 1200,
-        height: 630,
-        alt: "Amal Dev Anilkumar — Solutions Architect & Full Stack Developer",
-      },
-    ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Amal Dev Anilkumar | Solutions Architect & Full Stack Developer",
+    title: "Amal Dev Anilkumar | Forward Deployed Engineer & Zoho Developer",
     description:
-      "Solutions architect and full stack developer with 4+ years in multi-tenant SaaS, Zoho, integrations and AI agent workflows.",
-    images: ["/opengraph-image?d8b23af9237d0bd8"],
+      "Forward deployed engineer, Zoho developer and SaaS full stack developer from India. Open to remote full-time, part-time, contract and freelance work.",
   },
 };
 
@@ -86,8 +92,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        {/* Applies a saved light-mode choice before anything is painted. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.dataset.theme=localStorage.getItem("trudev-theme")||"dark"}catch(e){}` }} />
         <ServiceWorkerRegistration />
         <script
           type="application/ld+json"
@@ -99,13 +107,34 @@ export default function RootLayout({
                 "@id": `${SITE_URL}/#person`,
                 name: AUTHOR_NAME,
                 url: `${SITE_URL}/`,
-                jobTitle: "Solutions Architect & Full Stack Developer",
+                jobTitle: "Technical Team Lead & Solutions Architect",
+                description:
+                  "Forward deployed engineer, Zoho developer and SaaS full stack developer from India. Open to remote full-time, part-time, contract and freelance work.",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Alappuzha",
+                  addressRegion: "Kerala",
+                  addressCountry: "IN",
+                },
                 sameAs: [
                   "https://www.linkedin.com/in/amal-dev-anilkumar-295071216",
                   "https://github.com/theframer",
                 ],
                 knowsAbout: [
-                  "Software Development",
+                  "Zoho Development",
+                  "Zoho Deluge",
+                  "Zoho Creator",
+                  "Zoho Catalyst",
+                  "Zoho Vertical Studio",
+                  "Multi-Tenant SaaS",
+                  "AI Automation",
+                  "Freelance Software Development",
+                  "Forward Deployed Engineering",
+                  "Solution Architecture",
+                  "Full Stack Development",
+                  "SaaS",
+                  "AI Agents",
+                  "Model Context Protocol",
                   "Web Application Development",
                   "API Integration",
                   "CRM Development",

@@ -1218,7 +1218,7 @@ export default function PdfEditor() {
       <CustomCursor />
       <main className={styles.page}>
         <div className={styles.toolbar}>
-          <Link href="/#tools" className={styles.backLink}>&#8592;&#65038; TRUDEV &middot; TOOLS</Link>
+          <Link href="/#tools" className={styles.backLink}>TRUDEV tools</Link>
           <span className={styles.privacyTag}><span /> PRIVATE BY DESIGN</span>
         </div>
         <header className={styles.heading}>

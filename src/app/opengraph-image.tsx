@@ -9,7 +9,7 @@ export const contentType = "image/png";
 
 export const dynamic = "force-static";
 
-export const alt = "Amal Dev Anilkumar — Solutions Architect & Full Stack Developer";
+export const alt = "Amal Dev Anilkumar | Forward Deployed Engineer & Zoho Developer";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -70,7 +70,7 @@ export default function OpenGraphImage() {
               maxWidth: 900,
             }}
           >
-            Solutions Architect & Full Stack Developer · 4+ years in SaaS, Zoho and AI agent workflows.
+            Forward Deployed Engineer. I solve business problems and build new products.
           </div>
         </div>
 
@@ -85,7 +85,7 @@ export default function OpenGraphImage() {
         >
           <span>trudev.in</span>
           <span style={{ color: "#ff3b2f", fontWeight: 700 }}>
-            OPEN TO REMOTE
+            REMOTE
           </span>
         </div>
       </div>

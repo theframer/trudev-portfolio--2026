@@ -1,7 +1,7 @@
 {
-  "name": "TRUDEV — Software Developer & Browser Tools",
+  "name": "TRUDEV: Forward Deployed Engineer & Browser Tools",
   "short_name": "TRUDEV",
-  "description": "Free browser-based PDF editor and invoice generator by software developer Amal Dev Anilkumar.",
+  "description": "Free browser-based PDF editor and invoice generator by forward deployed engineer Amal Dev Anilkumar.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#080808",

@@ -41,7 +41,7 @@ export default function TermsOfServicePage() {
           <li>
             You may not use the products to spam, harass, send unsolicited bulk
             messages, infringe intellectual property, or violate any third
-            party&apos;s terms — including the Meta Platform Terms and Community
+            party&apos;s terms, including the Meta Platform Terms and Community
             Standards.
           </li>
           <li>

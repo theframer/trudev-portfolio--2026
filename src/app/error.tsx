@@ -23,7 +23,7 @@ export default function ErrorPage({
         <h1 id="error-title">LET’S TRY<br />THAT AGAIN.</h1>
         <p className={styles.message}>This page hit an unexpected error. Your locally opened files remain on your device. You can retry or return home.</p>
         <div className={styles.actions}>
-          <button className={styles.action} type="button" onClick={reset}>Try again <span aria-hidden="true">↻</span></button>
+          <button className={styles.action} type="button" onClick={reset}>Try again</button>
           <Link className={`${styles.action} ${styles.secondary}`} href="/">Back to home</Link>
         </div>
       </section>

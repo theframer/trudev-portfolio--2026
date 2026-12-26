@@ -1,15 +1,11 @@
 
 import Link from "next/link";
 
+// The same places as the menu at the top. Skills opens its full screen, so it is a button.
 const footerLinks = [
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Clients", href: "#clients" },
-  { label: "Education", href: "#education" },
-  { label: "Tools", href: "#tools" },
-  { label: "Contact", href: "#contact" },
+  { label: "Projects", href: "#projects" },
+  { label: "Say hello", href: "#contact" },
 ];
 
 const legalLinks = [
@@ -24,26 +20,22 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-container">
         <div className="footer-brand">
-          <a href="#top" aria-label="TRUDEV — back to top">
+          <a href="#top" aria-label="TRUDEV, back to top">
             TRUDEV
           </a>
 
           <p>
-            Solutions Architect & Full Stack Developer
-            <br />
-            Alappuzha, Kerala, India
+            <span>Forward Deployed Engineer</span>
+            <span>Kerala, India</span>
           </p>
         </div>
 
         <nav className="footer-navigation" aria-label="Footer navigation">
+          <button type="button" onClick={() => document.querySelector<HTMLButtonElement>(".topbar .skills-open")?.click()}>
+            Skills
+          </button>
           {footerLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={
-                link.label === "About" ? "footer-link-primary" : undefined
-              }
-            >
+            <a key={link.href} href={link.href}>
               {link.label}
             </a>
           ))}
@@ -59,9 +51,6 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>TRUDEV © {new Date().getFullYear()}</span>
-          <a className="footer-back-to-top" href="#top">
-            Back to top ↑
-          </a>
         </div>
       </div>
     </footer>

@@ -102,13 +102,8 @@ export default function Clients() {
     <section id="clients" className="content-section clients-section">
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">06 · CLIENTS</p>
 
-          <h2>
-            WORKING
-            <br />
-            ACROSS BORDERS.
-          </h2>
+          <h2>CLIENTS</h2>
         </div>
 
         <div className="clients-metrics">
@@ -166,8 +161,7 @@ export default function Clients() {
             onClick={() => setShowAllIndustries((previous) => !previous)}
             aria-expanded={showAllIndustries}
           >
-            {showAllIndustries ? "Show Less" : "Show All Industries"}
-            <span aria-hidden="true">{showAllIndustries ? " ↑" : " ↓"}</span>
+            {showAllIndustries ? "Show less" : "Show all industries"}
           </button>
         </div>
       </div>
