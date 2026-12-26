@@ -29,10 +29,15 @@ const intro = [
 
 const vars = (values: Record<string, number>) => values as CSSProperties;
 
+// Touch screens only: where one swipe comes to rest, as progress through the scene.
+const stopsAt = (...points: number[]) =>
+  points.map((point) => <i className="snap" key={point} aria-hidden="true" style={vars({ "--at": point })} />);
+
 export default function Story() {
   return (
     <>
       <section className="scene" data-scene aria-label="How I work" style={vars({ "--n": lines.length })}>
+        {stopsAt(0, 0.45, 0.9)}
         <div className="scene-pin">
           {lines.map((line, index) => (
             <div className="step" key={index} style={vars({ "--i": index })}>
@@ -44,6 +49,7 @@ export default function Story() {
 
       <section className="hello" data-scene aria-label="Who I am">
         <span id="about" className="hello-end" />
+        {stopsAt(0.4, 1)}
         <div className="scene-pin">
           {/* As you scroll, each of the three dots turns into the next piece of ", I'm a". */}
           <p className="namaskaram" data-lift>
@@ -69,6 +75,7 @@ export default function Story() {
       </section>
 
       <section className="road" id="experience" data-scene aria-labelledby="road-title" style={vars({ "--n": stops.length })}>
+        {stopsAt(...stops.map((_, index) => index / (stops.length - 1)))}
         <div className="scene-pin">
           <h2 id="road-title">4+ years, one <em>road</em>.</h2>
           <div className="road-window">
