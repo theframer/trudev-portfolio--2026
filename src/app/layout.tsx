@@ -155,7 +155,7 @@ export default function RootLayout({
                 name: SITE_NAME,
                 url: `${SITE_URL}/`,
                 description:
-                  "Portfolio of Amal Dev Anilkumar featuring software projects, web applications, API integrations, business systems, and developer tools.",
+                  "TRUDEV is the portfolio of Amal Dev Anilkumar, a Forward Deployed Engineer, Zoho developer and Solutions Architect with 4+ years of experience.",
                 inLanguage: "en-IN",
                 publisher: {
                   "@type": "Person",
