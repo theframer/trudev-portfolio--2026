@@ -4129,17 +4129,8 @@ select:focus-visible {
 .screen-links a:hover { color: var(--accent); }
 
 /* Zoho products */
-.toolkit img { width: 100%; max-width: 140px; height: 36px; object-fit: contain; }
 /* These two come in colour; show them in one tone: white on dark, black on light. */
-.toolkit img:is([src$="verticalstudio.svg"], [src$="mcp.png"]) { filter: brightness(0) invert(1); }
-.toolkit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; width: 100%; margin: 56px 0 0; padding: 16px 0; list-style: none; }
-.toolkit li { display: grid; place-items: center; min-height: 48px; }
-.toolkit img { animation: float calc(5s + var(--i) % 4 * 1s) ease-in-out calc(var(--i) * -0.7s) infinite alternate; }
-.toolkit li:nth-child(odd) img { animation-direction: alternate-reverse; }
-@keyframes float { from { translate: -6px -10px; rotate: -3deg; } to { translate: 6px 10px; rotate: 3deg; } }
 @media (max-width: 600px) {
-  .toolkit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 8px; }
-  .toolkit img { max-width: 100px; height: 30px; }
   .ribbon ul { padding: 16px 0; }
   .ribbon li { font-size: 13px; }
   .ribbon li::after { width: 5px; height: 5px; margin: 0 10px; }
@@ -4174,7 +4165,7 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
   .road ol { flex-direction: column; width: auto; height: auto; transform: none; }
   .road svg, .road li::after { display: none; }
   .road li { flex: none; height: auto; opacity: 1; align-self: center !important; }
-  body::before, .toolkit img { animation: none; }
+  body::before { animation: none; }
 }
 
 /* Certificates in one sideways row */
@@ -4207,8 +4198,6 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
 /* Full-screen skills */
 .skills-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; overflow: auto; background: #000; color: var(--foreground); }
 .skills-dialog[open] { display: grid; place-items: safe center; animation: skills-fade 0.4s ease; }
-.skills-dialog, .skills-dialog * { cursor: auto !important; }
-.skills-dialog button, .skills-dialog a { cursor: pointer !important; }
 .skills-dialog::before { content: ""; position: fixed; inset: -20%; pointer-events: none; background: radial-gradient(35% 35% at 25% 30%, rgb(120 120 120 / 0.28), transparent 70%), radial-gradient(40% 40% at 75% 65%, rgb(90 90 90 / 0.3), transparent 70%), radial-gradient(30% 30% at 60% 20%, rgb(70 70 70 / 0.3), transparent 70%); opacity: 0; animation: skills-fade 2s ease 0.3s forwards, skills-drift 18s ease-in-out infinite alternate; }
 .skills-close { position: fixed; z-index: 1; top: 24px; right: 32px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 99px; background: #000; color: var(--foreground); font: inherit; font-size: 13px; }
 .skills-board { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; width: min(1180px, 100%); box-sizing: border-box; padding: 72px 24px 24px; text-align: center; }
@@ -4285,9 +4274,6 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
 /* Phones only: less empty scrolling, and weightless Zoho logos */
 @media (max-width: 600px) {
   .screen { min-height: 0; padding: 40px 0; }
-  .toolkit.is-floating { display: block; position: relative; height: 460px; margin-top: 24px; padding: 0; overflow: hidden; }
-  .toolkit.is-floating li { position: absolute; top: 0; left: 0; min-height: 44px; will-change: translate; }
-  .toolkit.is-floating img { width: 96px; animation: none; }
 }
 
 @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
@@ -4337,12 +4323,8 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
 }
 
 /* Zoho One sits large in the middle; the other sixteen ring it */
-.toolkit li:first-child { grid-column: 1 / -1; }
-.toolkit li:first-child img { max-width: 340px; height: 140px; }
 @media (min-width: 601px) {
   /* Three full rows: 6, then 2 + Zoho One + 2, then 6 */
-  .toolkit { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 12px; }
-  .toolkit li:first-child { grid-column: 3 / 5; grid-row: 2; }
 }
 
 /* Phones and tablets swipe the certificates, so no arrows */
@@ -4363,14 +4345,11 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
 /* Light mode. Scoped to pages that have the switch, so the tools and legal pages stay as they are. */
 :root[data-theme="light"]:has(.theme-toggle) { color-scheme: light; --background: #f7f6f2; --foreground: #141414; --muted: #575757; --line: #d8d6cf; --accent: #d92d20; }
 /* White lettering in the logos turns dark; the hue turn keeps their colours. */
-:root[data-theme="light"] :is(.toolkit, .road) img { filter: invert(1) hue-rotate(180deg); }
 :root[data-theme="light"] :is(.skills-dialog, .skills-close) { background: var(--background); }
 :root[data-theme="light"] :is(.skills-search input, .skills-board li:not(.is-match)) { background: #fff; }
-:root[data-theme="light"] .toolkit img:is([src$="verticalstudio.svg"], [src$="mcp.png"]) { filter: brightness(0); }
 :root[data-theme="light"] .skills-dialog::before { display: none; }
 
 /* Phones: the big one holds the centre while the rest drift around it */
-.toolkit.is-floating li:first-child img { width: 190px; max-width: none; height: 88px; }
 @media (max-width: 800px) { .toolkit li:first-child img { max-width: 220px; height: 100px; } }
 
 /* Button labels stay on one line */
@@ -4388,3 +4367,43 @@ button:not(.skills-board button), .nav-mail, .topbar nav > a, .screen-links a { 
 .footer-navigation button { display: flex; align-items: center; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
 .footer-navigation button:hover { color: var(--foreground); }
 @media (max-width: 800px) { .footer-navigation button { min-height: 42px; font-size: 11px; } }
+
+/* Button-style link, on the home page teaser and the service pages */
+
+/* Service pages share the home page's sections; only these pieces are their own */
+.service-hero { padding-top: 160px; }
+.blocks { width: 100%; margin: 48px 0 0; padding: 0; list-style: none; text-align: left; border-bottom: 1px solid var(--line); }
+.blocks li { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line); }
+.blocks h3 { margin: 0; font-size: 24px; }
+.blocks p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+@media (max-width: 600px) { .blocks li { grid-template-columns: 1fr; gap: 8px; } }
+.text-link { display: inline-block; margin-top: 24px; color: var(--foreground); font-size: 15px; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+
+/* Footer brand: logo on the left, role and place at the far right (under it, still right, on phones) */
+.footer-brand { display: flex; flex-wrap: wrap; align-items: center; width: 100%; gap: 16px 24px; }
+.footer-brand > a { margin: 0; }
+.footer-brand p { display: flex; flex-direction: column; gap: 4px; margin: 0 0 0 auto; text-align: right; }
+
+/* Zoho logos rain into the space under the headline */
+.service-hero > :not(.toolkit) { position: relative; z-index: 1; }
+.toolkit { position: relative; width: 100%; height: clamp(300px, 42svh, 380px); margin: 24px 0 0; padding: 0; list-style: none; pointer-events: none; }
+.toolkit li { position: absolute; top: 0; left: 0; display: grid; grid-template: 100% / 100%; width: 100px; height: 30px; opacity: 0; will-change: translate; }
+.toolkit img { width: 100%; height: 100%; object-fit: contain; }
+.toolkit li:first-child { width: 200px; height: 84px; }
+.toolkit img:is([src$="verticalstudio.svg"], [src$="mcp.png"]) { filter: brightness(0) invert(1); }
+@media (max-width: 600px) {
+  .service-hero { padding-top: 128px; }
+  .toolkit { height: 392px; margin-top: 16px; }
+  .toolkit li { width: 76px; height: 24px; }
+  .toolkit li:first-child { width: 124px; height: 50px; }
+}
+
+/* Phones: no blur while scrolling through the story; redrawing it every frame makes text shiver */
+@media (max-width: 600px) { .step { filter: none; } }
+
+/* One cursor everywhere: the red dot, never the system arrow or hand beside it.
+   The dot is a popover, so undo the browser's default popover box. */
+@media (hover: hover) and (pointer: fine) { * { cursor: none !important; } }
+.custom-cursor { inset: auto; margin: 0; padding: 0; border: 0; overflow: visible; }
+:root[data-theme="light"] :is(.toolkit, .road) img { filter: invert(1) hue-rotate(180deg); }
+:root[data-theme="light"] .toolkit img:is([src$="verticalstudio.svg"], [src$="mcp.png"]) { filter: brightness(0); }

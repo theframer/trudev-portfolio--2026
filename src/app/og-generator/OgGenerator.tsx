@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import CustomCursor from "@/components/CustomCursor";
 import styles from "./og-generator.module.css";
 
 type OgInput = {
@@ -137,7 +136,6 @@ export default function OgGenerator() {
 
   return (
     <>
-      <CustomCursor />
       <main className={styles.page}>
         <section className={styles.intro} aria-labelledby="og-generator-title">
           <p className={styles.eyebrow}>FREE BROWSER TOOL</p>

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import CustomCursor from "@/components/CustomCursor";
 import "./globals.css";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -165,6 +166,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <CustomCursor />
       </body>
     </html>
   );

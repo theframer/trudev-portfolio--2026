@@ -2,7 +2,6 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import CustomCursor from "@/components/CustomCursor";
 import styles from "./invoice-generator.module.css";
 
 type InvoiceItem = {
@@ -166,7 +165,6 @@ export default function InvoiceGenerator() {
 
   return (
     <>
-      <CustomCursor />
       <main className={styles.page}>
         <div className={styles.toolbar}>
           <Link href="/#tools" className={styles.backLink}>

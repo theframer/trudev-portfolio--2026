@@ -1,10 +1,13 @@
+"use client";
+
 
 import Link from "next/link";
+import { services } from "@/data/services";
 
 // The same places as the menu at the top. Skills opens its full screen, so it is a button.
 const footerLinks = [
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
   { label: "Say hello", href: "#contact" },
 ];
 
@@ -38,6 +41,14 @@ export default function Footer() {
             <a key={link.href} href={link.href}>
               {link.label}
             </a>
+          ))}
+        </nav>
+
+        <nav className="footer-legal-navigation" aria-label="Services">
+          {services.map((service) => (
+            <Link key={service.path} href={service.path}>
+              {service.label}
+            </Link>
           ))}
         </nav>
 

@@ -44,9 +44,9 @@ export default function TopBar() {
       </button>
       <nav id="primary-nav" aria-label="Primary" onClick={() => setOpen(false)}>
         <SkillsScreen />
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
+        <a href="/#about">About</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#projects">Projects</a>
         <a href="#contact">Contact</a>
         {/* Desktop only: smaller screens have the envelope icon instead. */}
         <a className="nav-mail" href="mailto:amaldevanil129@gmail.com">Email me</a>

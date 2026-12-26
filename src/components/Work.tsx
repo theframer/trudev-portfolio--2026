@@ -1,8 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import Certificates from "@/components/Certificates";
 import CountUp from "@/components/CountUp";
 import Ribbon from "@/components/Ribbon";
-import ZohoCloud from "@/components/ZohoCloud";
 import crm1 from "@/assets/images/work/crm-1.webp";
 import crm9 from "@/assets/images/work/crm-9.webp";
 import suite2 from "@/assets/images/work/suite-2.webp";
@@ -10,7 +10,7 @@ import suite4 from "@/assets/images/work/suite-4.webp";
 import os2 from "@/assets/images/work/os-2.webp";
 import os3 from "@/assets/images/work/os-3.webp";
 
-const projects = [
+export const projects = [
   {
     when: "Most recent",
     title: "A multi-tenant CRM",
@@ -31,7 +31,7 @@ const projects = [
   },
   {
     when: "Alongside",
-    title: "Agent Time OS",
+    title: "An AI agent workspace",
     text: "A service built in parallel: AI agents that take on daily jobs, and ask first when it matters. Built with n8n and VAPI.",
     shots: [
       [os3, "AI manager and jobs"],
@@ -45,6 +45,19 @@ const facts = [
   ["7", "major builds"],
   ["10+", "industries"],
 ];
+
+export function Cards({ project }: { project: (typeof projects)[number] }) {
+  return (
+    <div className="cards">
+      {project.shots.map(([shot, name]) => (
+        <figure key={name}>
+          <figcaption>{name}</figcaption>
+          <Image src={shot} alt={`${project.title}: ${name}`} sizes="(max-width: 1100px) 90vw, 800px" />
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export default function Work() {
   return (
@@ -64,14 +77,7 @@ export default function Work() {
             <h2>{project.title}</h2>
             <p className="note">{project.text}</p>
           </div>
-          <div className="cards">
-            {project.shots.map(([shot, name]) => (
-              <figure key={name}>
-                <figcaption>{name}</figcaption>
-                <Image src={shot} alt={`${project.title}: ${name}`} sizes="(max-width: 1100px) 90vw, 800px" />
-              </figure>
-            ))}
-          </div>
+          <Cards project={project} />
         </section>
       ))}
 
@@ -79,12 +85,7 @@ export default function Work() {
         <div className="reveal" data-reveal>
           <p className="when">My first domain</p>
           <h2 id="zoho-title">Zoho.</h2>
-          <p className="note">
-            A cloud software platform, much like Salesforce, if Zoho is new to
-            you. I worked with Zoho Partners, including Premium Partners,
-            building automations and connecting it to accounting, communication
-            and other business tools.
-          </p>
+          <p className="note">The whole Zoho One ecosystem, built and connected to the tools a business already uses.</p>
           <ul className="facts">
             {facts.map(([number, label]) => (
               <li key={label}>
@@ -93,7 +94,9 @@ export default function Work() {
               </li>
             ))}
           </ul>
-          <ZohoCloud />
+          <p>
+            <Link className="text-link" href="/zoho-development/">See my Zoho work</Link>
+          </p>
           <Certificates />
         </div>
       </section>

@@ -3,7 +3,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { PDFDocumentProxy } from "pdfjs-dist";
-import CustomCursor from "@/components/CustomCursor";
 import { applyPdfiumObjectChanges, applyPdfiumTextChanges, locatePdfiumPageObjects, locatePdfiumText, type PdfiumPageObject, type PdfiumTextTarget } from "./pdfium-engine";
 import styles from "./pdf-editor.module.css";
 
@@ -1215,7 +1214,6 @@ export default function PdfEditor() {
 
   return (
     <>
-      <CustomCursor />
       <main className={styles.page}>
         <div className={styles.toolbar}>
           <Link href="/#tools" className={styles.backLink}>TRUDEV tools</Link>
