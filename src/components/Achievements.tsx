@@ -3,9 +3,9 @@ const achievements = [
   {
     number: "01",
     type: "CERTIFICATION",
-    title: "Zoho CRM Certified Administrator",
+    title: "Zoho CRM Administrator, certified 2023",
     description:
-      "Certified knowledge of Zoho CRM administration, configuration, automation, and system management.",
+      "Zoho CRM administration, configuration, automation, and system management.",
     meta: "Certificate ID: bck3BiC3um",
   },
   {

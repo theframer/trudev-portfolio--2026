@@ -79,7 +79,7 @@ export default function Contact() {
           <p>
             Technical Team Lead &amp; Solutions Architect at Agent Time. Senior
             Lead Developer and Zoho Developer at OHO Solutions before that.
-            Zoho CRM Certified Administrator.
+            Zoho CRM Administrator, certified 2023.
           </p>
           <p id="tools">
             Free tools: <a href="/tools/invoice-generator/">Invoice generator</a>,{" "}
