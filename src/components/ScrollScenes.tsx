@@ -52,7 +52,10 @@ export default function ScrollScenes() {
     const update = () => {
       scenes.forEach((scene) => {
         const { top, height } = scene.getBoundingClientRect();
-        const progress = -top / Math.max(1, height - window.innerHeight);
+        // Measure against the pinned screen, not window.innerHeight: a phone's address bar
+        // changes innerHeight mid-scroll, so progress would drift and skip steps.
+        const pin = scene.querySelector<HTMLElement>(".scene-pin")?.offsetHeight ?? window.innerHeight;
+        const progress = -top / Math.max(1, height - pin);
         scene.style.setProperty("--p", Math.min(1, Math.max(0, progress)).toFixed(3));
       });
     };
