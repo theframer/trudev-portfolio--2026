@@ -21,10 +21,11 @@ const stops = [
   ["Next"],
 ];
 
-const intro = [
-  "Amal Dev Anilkumar, aka Dev, a software engineer.",
-  "I work closely with business owners, founders and users deciding what to build, or improving what they have built. I turn their ideas and pain points into clear architecture, build it end to end, review the solution and manage the release.",
-  "I stay through onboarding, demos and support, because the work is only done when it helps the people using it.",
+// How I work, in order: who I work with, what I build, what happens after.
+const how = [
+  ["Understand", "Founders · Owners · Users", "I find the real problem."],
+  ["Build", "Architecture · End to end · Review · Release", "AI agents and integrations."],
+  ["Stay", "Onboarding · Demos · Training · Handover · Support", "Until people can use it."],
 ];
 
 const vars = (values: Record<string, number>) => values as CSSProperties;
@@ -44,6 +45,7 @@ export default function Story() {
               {line}
             </div>
           ))}
+          <i className="scroll-hint" aria-hidden="true" />
         </div>
       </section>
 
@@ -65,11 +67,18 @@ export default function Story() {
             <p className="big appear" style={vars({ "--from": 0.64 })}>
               Forward Deployed Engineer.
             </p>
-            {intro.map((text, index) => (
-              <p className="appear" key={text} style={vars({ "--from": 0.72 + index * 0.07 })}>
-                {text}
-              </p>
-            ))}
+            <p className="appear who" style={vars({ "--from": 0.68 })}>
+              Amal Dev Anilkumar, aka Dev
+            </p>
+            <ol className="how">
+              {how.map(([title, who, line], index) => (
+                <li className="appear" key={title} style={vars({ "--from": 0.72 + index * 0.07 })}>
+                  <h3>{title}</h3>
+                  <p>{who}</p>
+                  <p>{line}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
