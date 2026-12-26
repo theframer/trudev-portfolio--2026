@@ -1,8 +1,10 @@
 
 import Link from "next/link";
 
+// The same places as the menu at the top. Skills opens its full screen, so it is a button.
 const footerLinks = [
-  { label: "Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
   { label: "Say hello", href: "#contact" },
 ];
 
@@ -23,21 +25,17 @@ export default function Footer() {
           </a>
 
           <p>
-            Forward Deployed Engineer
-            <br />
-            Kerala, India
+            <span>Forward Deployed Engineer</span>
+            <span>Kerala, India</span>
           </p>
         </div>
 
         <nav className="footer-navigation" aria-label="Footer navigation">
+          <button type="button" onClick={() => document.querySelector<HTMLButtonElement>(".topbar .skills-open")?.click()}>
+            Skills
+          </button>
           {footerLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={
-                link.label === "Work" ? "footer-link-primary" : undefined
-              }
-            >
+            <a key={link.href} href={link.href}>
               {link.label}
             </a>
           ))}
@@ -53,9 +51,6 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>TRUDEV © {new Date().getFullYear()}</span>
-          <a className="footer-back-to-top" href="#top">
-            Back to top
-          </a>
         </div>
       </div>
     </footer>

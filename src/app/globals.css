@@ -4354,8 +4354,9 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
 @media (max-width: 800px) { .topbar nav > a.nav-mail { display: none; } }
 
 /* Dark / light switch, bottom right */
-.theme-toggle { position: fixed; z-index: 1000; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--background); color: var(--foreground); cursor: pointer; }
-.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle, .scroll-arrow { position: fixed; z-index: 1000; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--background); color: var(--foreground); cursor: pointer; }
+.theme-toggle { bottom: calc(68px + env(safe-area-inset-bottom)); }
+.theme-toggle:hover, .scroll-arrow:hover { border-color: var(--accent); color: var(--accent); }
 .theme-toggle .moon, :root[data-theme="light"] .theme-toggle .sun { display: none; }
 :root[data-theme="light"] .theme-toggle .moon { display: block; }
 
@@ -4367,8 +4368,6 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
 :root[data-theme="light"] :is(.skills-search input, .skills-board li:not(.is-match)) { background: #fff; }
 :root[data-theme="light"] .toolkit img:is([src$="verticalstudio.svg"], [src$="mcp.png"]) { filter: brightness(0); }
 :root[data-theme="light"] .skills-dialog::before { display: none; }
-/* Keep the footer's "Back to top" clear of the switch */
-:root:has(.theme-toggle) .footer-bottom { padding-right: 56px; }
 
 /* Phones: the big one holds the centre while the rest drift around it */
 .toolkit.is-floating li:first-child img { width: 190px; max-width: none; height: 88px; }
@@ -4381,3 +4380,11 @@ button:not(.skills-board button), .nav-mail, .topbar nav > a, .screen-links a { 
 @keyframes blur-in { from { opacity: 0; filter: blur(14px); } }
 .step h1, .topbar-logo, .topbar nav > a, .skills-open { animation: blur-in 1.4s ease-out 0.1s backwards; }
 @media (prefers-reduced-motion: reduce) { .step h1, .topbar-logo, .topbar nav > a, .skills-open { animation: none; } }
+
+/* Footer: role and place sit under the two ends of the wordmark */
+.footer-brand { display: block; width: fit-content; max-width: 100%; }
+.footer-brand > a { display: block; margin-bottom: 30px; }
+.footer-brand p { display: flex; justify-content: space-between; gap: 16px; text-align: left; }
+.footer-navigation button { display: flex; align-items: center; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+.footer-navigation button:hover { color: var(--foreground); }
+@media (max-width: 800px) { .footer-navigation button { min-height: 42px; font-size: 11px; } }

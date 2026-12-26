@@ -8,6 +8,7 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 import ScrollScenes from "@/components/ScrollScenes";
 import TopBar from "@/components/TopBar";
 import ThemeToggle from "@/components/ThemeToggle";
+import ScrollArrow from "@/components/ScrollArrow";
 import Story from "@/components/Story";
 import Work from "@/components/Work";
 import Footer from "@/components/Footer";
@@ -63,6 +64,7 @@ export default function Home() {
 
       <Footer />
       <ThemeToggle />
+      <ScrollArrow />
 
       {showContact && <ContactForm onClose={() => setShowContact(false)} />}
     </>
