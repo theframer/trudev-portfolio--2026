@@ -119,7 +119,7 @@ export default function RootLayout({
                 },
                 sameAs: [
                   "https://www.linkedin.com/in/amal-dev-anilkumar-295071216",
-                  "https://github.com/theframer",
+                  "https://github.com/theframer", "https://www.upwork.com/freelancers/~01311716cf9924bdf6", "https://www.freelancer.com/u/amaldevanilkumar",
                 ],
                 knowsAbout: [
                   "Zoho Development",
