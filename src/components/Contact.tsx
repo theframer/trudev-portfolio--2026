@@ -35,25 +35,21 @@ export default function Contact() {
     >
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">10 · CONTACT</p>
 
-          <h2 id="contact-title">
-            HAVE A
-            <br />
-            PROBLEM?
-          </h2>
+          <h2 id="contact-title">GET IN TOUCH</h2>
         </div>
 
         <div className="contact-content">
           <div className="contact-message">
             <p>
-              Have a project, business problem, software idea,
-              or collaboration opportunity? Let&apos;s talk.
+              Open to full-time, part-time, contract and freelance work,
+              primarily remote. Hiring or have a problem to solve? Let&apos;s talk.
             </p>
 
             <p>
-              Tell me what you&apos;re trying to build or solve.
-              We can start from there.
+              You can hire me as a forward deployed engineer, solution
+              architect, full stack developer, SaaS developer, Zoho developer,
+              Zoho CRM consultant or AI integration developer.
             </p>
           </div>
 
@@ -75,12 +71,21 @@ export default function Contact() {
               >
                 <span>{link.label}</span>
                 <strong>{link.title}</strong>
-                <span className="contact-link-arrow" aria-hidden="true">
-                  ↗
-                </span>
               </a>
             ))}
           </div>
+        </div>
+        <div className="contact-facts">
+          <p>
+            Technical Team Lead &amp; Solutions Architect at Agent Time. Senior
+            Lead Developer and Zoho Developer at OHO Solutions before that.
+            Zoho CRM Certified Administrator.
+          </p>
+          <p id="tools">
+            Free tools: <a href="/tools/invoice-generator/">Invoice generator</a>,{" "}
+            <a href="/tools/pdf-editor/">PDF editor</a>,{" "}
+            <a href="/og-generator/">OG tag generator</a>
+          </p>
         </div>
       </div>
     </section>

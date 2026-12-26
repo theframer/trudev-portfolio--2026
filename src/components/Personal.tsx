@@ -6,25 +6,12 @@ export default function Personal() {
       >
         <div className="section-container">
           <div className="section-intro">
-            <p className="section-eyebrow">
-              09 · BEYOND WORK
-            </p>
   
-            <h2>
-              THE PERSON
-              <br />
-              BEHIND THE CODE.
-            </h2>
+            <h2>OUTSIDE WORK</h2>
           </div>
   
           <div className="personal-content">
             <div className="personal-statement">
-              <p>
-                A professional portfolio should explain what I
-                can do. It should also give you a sense of who is
-                doing it.
-              </p>
-  
               <p>
                 Outside of formal work, I spend time experimenting with{" "}
                 <strong>
@@ -37,7 +24,6 @@ export default function Personal() {
   
             <div className="personal-interests">
               <div className="personal-interest">
-                <span>01</span>
                 <h3>SOCIAL MEDIA</h3>
                 <p>
                   Experimenting with content, audiences and how platforms work.
@@ -45,7 +31,6 @@ export default function Personal() {
               </div>
   
               <div className="personal-interest">
-                <span>02</span>
                 <h3>BUSINESS</h3>
                 <p>
                   Turning ideas and experiments into things that
@@ -54,7 +39,6 @@ export default function Personal() {
               </div>
   
               <div className="personal-interest">
-                <span>03</span>
                 <h3>LEARNING</h3>
                 <p>
                   Understanding new concepts by going beyond
@@ -63,7 +47,6 @@ export default function Personal() {
               </div>
   
               <div className="personal-interest">
-                <span>04</span>
                 <h3>CURIOSITY</h3>
                 <p>
                   Following interesting problems even when they

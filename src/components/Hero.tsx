@@ -9,29 +9,27 @@ export default function Hero() {
     >
       <div className="hero-content">
         <p className="hero-eyebrow">
-          TECHNICAL TEAM LEAD & SOLUTIONS ARCHITECT · INDIA · OPEN TO REMOTE
+          FORWARD DEPLOYED ENGINEER, KERALA, INDIA (REMOTE)
         </p>
 
+        <p className="hero-name">Amal Dev Anilkumar</p>
+
         <h1 id="hero-title">
-          I BUILD TECH
-          <br />
-          THAT WORKS.
+          I SOLVE BUSINESS PROBLEMS AND BUILD NEW PRODUCTS.
         </h1>
 
         <p className="hero-description">
-          4+ years building multi-tenant SaaS platforms, Zoho systems,
-          integrations and AI agent workflows around real business problems.
+          SaaS developer and solution architect with 4+&nbsp;years of
+          professional experience.
         </p>
 
         <div className="hero-actions">
-          <a className="hero-link" href="#work">
-            Explore my work
-            <span aria-hidden="true">↗︎</span>
+          <a className="hero-link" href="#contact">
+            Get in touch
           </a>
 
-          <a className="hero-link hero-link-secondary" href="#contact">
-            Get in touch
-            <span aria-hidden="true">↗︎</span>
+          <a className="hero-link hero-link-secondary" href="#story">
+            See the story
           </a>
 
           <a
@@ -40,7 +38,6 @@ export default function Hero() {
             download
           >
             Download resume
-            <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>

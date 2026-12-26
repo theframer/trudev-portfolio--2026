@@ -59,8 +59,8 @@ export default function DataDeletionPage() {
             delete data we may already hold. To have stored data deleted, follow
             Method 1 above, or use the app&apos;s data deletion request URL if
             the app you use publishes one. When a Meta data deletion request is
-            received — whether through a callback, the deletion request URL, or
-            direct email — we process it manually and confirm the deletion by
+            received, whether through a callback, the deletion request URL, or
+            direct email, we process it manually and confirm the deletion by
             reply.
           </li>
         </ol>
@@ -79,7 +79,7 @@ export default function DataDeletionPage() {
         <h2>What gets deleted</h2>
         <p>
           For the TRUDEV products you have used, deletion covers the personal
-          data we hold about you in our application records — such as your
+          data we hold about you in our application records, such as your
           account identifiers, settings, and the content you asked us to
           process. The specific categories depend on the product; if you are
           unsure what a product stored, ask in your deletion request and we

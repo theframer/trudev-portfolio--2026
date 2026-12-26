@@ -170,7 +170,7 @@ export default function InvoiceGenerator() {
       <main className={styles.page}>
         <div className={styles.toolbar}>
           <Link href="/#tools" className={styles.backLink}>
-            &#8592;&#65038; TRUDEV &middot; TOOLS
+            TRUDEV tools
           </Link>
         </div>
 

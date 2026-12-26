@@ -13,21 +13,32 @@ export default function About() {
     >
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">01 · ABOUT</p>
 
-          <h3 id="about-title" className="about-heading">
+          <h2 id="about-title" className="about-heading">
             NAMASKARAM.
-          </h3>
+          </h2>
         </div>
 
         <div className="about-content">
           <div className="about-introduction">
             <p className="about-lead">
               I&apos;m <span className="about-name">Amal Dev Anilkumar</span>, a
-              Business Solution Architect and Software Developer with 4+ years
-              of hands-on experience in multi-tenant SaaS platforms and the
-              Zoho ecosystem (Zoho CRM Certified Administrator).
+              forward deployed engineer and solution architect from Alappuzha
+              with 4+ years in SaaS and the Zoho ecosystem.
             </p>
+
+            <div className="about-text">
+              <p>
+                I start with the customer: working with founders and users to
+                decide what to build. Then I turn that into architecture, build
+                it end to end, review the code and manage the release.
+              </p>
+
+              <p>
+                I stay through onboarding, demos and support, because the work
+                is only done when it helps the people using it.
+              </p>
+            </div>
 
             <div
               id="about-additional-content"
@@ -36,13 +47,7 @@ export default function About() {
               }`}
               aria-hidden={!isExpanded}
             >
-              <p>
-                I work mainly with JavaScript, TypeScript, React, Next.js and
-                Node.js, and build MCP and AI agent implementations with
-                automation and third-party integrations.
-              </p>
-
-              <p>
+                            <p>
                 One thing I consider in both life and
                 profession: <strong>communication.</strong> Even a brilliant
                 technical solution fails if people aren&apos;t on the same page.
@@ -61,77 +66,8 @@ export default function About() {
               aria-controls="about-additional-content"
               onClick={() => setIsExpanded((previous) => !previous)}
             >
-              {isExpanded ? "Read Less" : "Read More"}
-              <span aria-hidden="true">{isExpanded ? " ↑" : " ↓"}</span>
+              {isExpanded ? "Read less" : "Read more"}
             </button>
-          </div>
-        </div>
-
-        <div className="about-facts">
-          <div className="about-fact">
-            <span className="about-fact-number">01</span>
-            <div>
-              <h3>LEARN</h3>
-              <p>
-                Explore technologies, platforms, tools, and ideas to understand
-                what they can do and where they can create real value.
-              </p>
-            </div>
-          </div>
-
-          <div className="about-fact">
-            <span className="about-fact-number">02</span>
-            <div>
-              <h3>UNDERSTAND</h3>
-              <p>
-                Understand the business, its people, workflows, data, and the
-                real problem that technology needs to solve.
-              </p>
-            </div>
-          </div>
-
-          <div className="about-fact">
-            <span className="about-fact-number">03</span>
-            <div>
-              <h3>PLAN</h3>
-              <p>
-                Break complex requirements into practical solutions, defining
-                the architecture, integrations, workflows, and path to delivery.
-              </p>
-            </div>
-          </div>
-
-          <div className="about-fact">
-            <span className="about-fact-number">04</span>
-            <div>
-              <h3>BUILD</h3>
-              <p>
-                Turn ideas and plans into applications, business systems,
-                integrations, automations, and digital products that work.
-              </p>
-            </div>
-          </div>
-
-          <div className="about-fact">
-            <span className="about-fact-number">05</span>
-            <div>
-              <h3>TEST</h3>
-              <p>
-                Test the solution against real requirements, data, users, and
-                edge cases to find what breaks and what needs improvement.
-              </p>
-            </div>
-          </div>
-
-          <div className="about-fact">
-            <span className="about-fact-number">06</span>
-            <div>
-              <h3>EXECUTE</h3>
-              <p>
-                Put the solution into practice, refine it through real-world
-                use, and keep improving it as the business and its needs evolve.
-              </p>
-            </div>
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { SITE_NAME, absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact TRUDEV — questions, support, data requests, and project inquiries for Amal Dev Anilkumar.",
+    "Contact TRUDEV: questions, support, data requests, and project inquiries for Amal Dev Anilkumar.",
   alternates: { canonical: "/contact/" },
   openGraph: {
     type: "website",
@@ -30,7 +30,7 @@ export default function ContactPage() {
 
         <h2>Email</h2>
         <p>
-          <a href="mailto:amaldevanil129@gmail.com">amaldevanil129@gmail.com</a> — general
+          <a href="mailto:amaldevanil129@gmail.com">amaldevanil129@gmail.com</a> for general
           inquiries, support, and feedback.
         </p>
 
@@ -61,8 +61,8 @@ export default function ContactPage() {
 
         <h2>Legal</h2>
         <p>
-          <a href="/privacy-policy/">Privacy Policy</a> ·{" "}
-          <a href="/terms-of-service/">Terms of Service</a> ·{" "}
+          <a href="/privacy-policy/">Privacy Policy</a>,{" "}
+          <a href="/terms-of-service/">Terms of Service</a>,{" "}
           <a href="/data-deletion/">Data Deletion</a>
         </p>
       </div>

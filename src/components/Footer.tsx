@@ -2,14 +2,8 @@
 import Link from "next/link";
 
 const footerLinks = [
-  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Clients", href: "#clients" },
-  { label: "Education", href: "#education" },
-  { label: "Tools", href: "#tools" },
-  { label: "Contact", href: "#contact" },
+  { label: "Say hello", href: "#contact" },
 ];
 
 const legalLinks = [
@@ -24,14 +18,14 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-container">
         <div className="footer-brand">
-          <a href="#top" aria-label="TRUDEV — back to top">
+          <a href="#top" aria-label="TRUDEV, back to top">
             TRUDEV
           </a>
 
           <p>
-            Solutions Architect & Full Stack Developer
+            Forward Deployed Engineer
             <br />
-            Alappuzha, Kerala, India
+            Kerala, India
           </p>
         </div>
 
@@ -41,7 +35,7 @@ export default function Footer() {
               key={link.href}
               href={link.href}
               className={
-                link.label === "About" ? "footer-link-primary" : undefined
+                link.label === "Work" ? "footer-link-primary" : undefined
               }
             >
               {link.label}
@@ -60,7 +54,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>TRUDEV © {new Date().getFullYear()}</span>
           <a className="footer-back-to-top" href="#top">
-            Back to top ↑
+            Back to top
           </a>
         </div>
       </div>

@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
             <strong>Account information:</strong> When you connect an account
             (for example, a Meta/Facebook or Instagram account) to a TRUDEV
             product, we receive only the identifiers and permissions you
-            explicitly grant — such as your page or account ID, name, and the
+            explicitly grant, such as your page or account ID, name, and the
             scopes you approve.
           </li>
           <li>
@@ -112,15 +112,15 @@ export default function PrivacyPolicyPage() {
         </p>
         <ul>
           <li>
-            <strong>Your consent</strong> — when you connect an account or
+            <strong>Your consent</strong>: when you connect an account or
             grant permissions;
           </li>
           <li>
-            <strong>Contract performance</strong> — to deliver a service you
+            <strong>Contract performance</strong>: to deliver a service you
             have signed up for;
           </li>
           <li>
-            <strong>Legitimate interests</strong> — security, abuse prevention,
+            <strong>Legitimate interests</strong>: security, abuse prevention,
             and service improvement.
           </li>
         </ul>
@@ -132,23 +132,23 @@ export default function PrivacyPolicyPage() {
         </p>
         <ul>
           <li>
-            <strong>Meta Platforms, Inc.</strong> — for products that integrate
+            <strong>Meta Platforms, Inc.</strong>: for products that integrate
             with Facebook, Instagram, or Messenger, data flows to and from Meta
             via their official APIs under your granted permissions. Meta&apos;s
             Platform Terms and Data Policy also apply to that processing.
           </li>
           <li>
-            <strong>Vercel Inc.</strong> — application hosting and serverless
+            <strong>Vercel Inc.</strong>: application hosting and serverless
             functions.
           </li>
           <li>
-            <strong>Supabase</strong> — database and authentication storage.
+            <strong>Supabase</strong>: database and authentication storage.
           </li>
           <li>
-            <strong>Upstash Inc.</strong> — caching and rate limiting.
+            <strong>Upstash Inc.</strong>: caching and rate limiting.
           </li>
           <li>
-            <strong>Email delivery providers</strong> — to send transactional
+            <strong>Email delivery providers</strong>: to send transactional
             email when required.
           </li>
         </ul>
@@ -198,7 +198,7 @@ export default function PrivacyPolicyPage() {
             certain processing, and you can revoke app permissions at any time
             from your Meta account settings (Settings → Business Integrations).
             Revoking permissions stops our access but does not delete data
-            already processed — use the Data Deletion page for that.
+            already processed, use the Data Deletion page for that.
           </li>
           <li>
             <strong>Complaints:</strong> You may contact us with any concern, or

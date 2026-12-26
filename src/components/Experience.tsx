@@ -8,28 +8,26 @@ const experiences = [
     title: "Technical Team Lead & Solutions Architect",
     company: "Agent Time",
     location: "Remote (Australia)",
-    duration: "JUN 2026 - PRESENT",
+    duration: "JUN 2026 to JAN 2027",
     visibleBullets: [
-      "Directing a 5-person cross-functional team. Sole owner of the codebase, reviewing every pull request with merge authority.",
-      "Architecting a multi-tenant vertical SaaS monorepo (Next.js 15, TypeScript, Prisma, Neon Postgres) with database-per-tenant isolation and automated tenant identity verification.",
+      "Started as my BruntWork client, then hired me directly. I lead a team of 4: setting priorities, assigning tasks, reviewing pull requests and managing releases.",
+      "Built a standalone multi-tenant CRM (Next.js, TypeScript, Prisma, Neon PostgreSQL) with a separate database per agency, role-based access and audit logging.",
     ],
     moreBullets: [
-      "Built the core service layer and role-based access control with a central authorize() gate on standard API routes.",
-      "AES-256-GCM encryption for provider credentials and agency database connection strings, with append-only, trigger-enforced audit logging.",
-      "Xero (OAuth 2.0) and Twilio SMS/WhatsApp integrations with signature-verified inbound webhooks and a single messaging service layer.",
-      "GitHub Actions CI and an expand/contract migration strategy.",
-      "Property data widgets in Zoho CRM as a paid add-on on Zoho Catalyst with credit ledgers.",
-      "Built and sold a vertical CRM for real estate buyers agencies on Zoho Vertical Studio, then moved to a CRM built from scratch.",
-      "Connected Claude to Zoho CRM and Vertical Studio through Zoho MCP, and built an AI voice calling workflow with VAPI and n8n.",
+      "Built and sold a vertical CRM for buyers agencies on Zoho Vertical Studio and onboarded all six initial agencies.",
+      "Built a contract workflow that cut estimated preparation time from about 10 minutes to about one.",
+      "Architected Agent Time OS, a credit-metered AI agent product.",
+      "Built three property data widgets on Zoho Catalyst, plus Xero, Zoho Books, Twilio and Amazon SES integrations.",
+      "Led demos and webinars, including email campaigns and prospect follow-up.",
     ],
-    tags: ["Next.js", "TypeScript", "Prisma", "Neon", "Zoho", "VAPI", "Xero", "Twilio"],
+    tags: ["Next.js", "TypeScript", "Prisma", "Neon", "Zoho", "Xero", "Twilio", "VAPI"],
   },
   {
     number: "02",
     title: "Zoho Developer & Web Development: Team Lead",
     company: "BruntWork",
     location: "Remote (Australia)",
-    duration: "JUN 2025 - JUN 2026",
+    duration: "JUN 2025 to JUN 2026",
     visibleBullets: [
       "Zoho architecture and web delivery for Australian buyers agencies.",
       "Defined modular workflows and integration standards.",
@@ -42,7 +40,7 @@ const experiences = [
     title: "Senior Lead Developer",
     company: "OHO Solutions (One Hub Operations)",
     location: "Vyttila, Kochi, India",
-    duration: "OCT 2022 - JUN 2025",
+    duration: "OCT 2022 to JUN 2025",
     visibleBullets: [
       "Automation with Deluge and webhooks across Zoho CRM, Creator, Desk and Analytics, plus Xero, SageX3 and MYOB integrations.",
       "Worked on 30+ client projects, 15+ team projects and 10+ large-scale solutions.",
@@ -59,7 +57,7 @@ const experiences = [
     title: "Cloud Support Engineer",
     company: "Wipro",
     location: "Kolkata, India",
-    duration: "SEP 2021 - APR 2022",
+    duration: "SEP 2021 to APR 2022",
     visibleBullets: [
       "8-month Work Integrated Learning Program covering cloud fundamentals and Java application support.",
     ],
@@ -87,13 +85,8 @@ export default function Experience() {
     >
       <div className="section-container">
         <div className="section-intro">
-          <p className="section-eyebrow">03 · EXPERIENCE</p>
 
-          <h2 id="experience-title">
-            WHERE I&apos;VE
-            <br />
-            BUILT.
-          </h2>
+          <h2 id="experience-title">EXPERIENCE</h2>
         </div>
 
         <div className="experience-list">
@@ -104,10 +97,6 @@ export default function Experience() {
 
             return (
               <article className="experience-item" key={experience.number}>
-                <div className="experience-meta">
-                  <span>{experience.number}</span>
-                  <span>PROFESSIONAL EXPERIENCE</span>
-                </div>
 
                 <div className="experience-main">
                   <h3>{experience.title}</h3>
@@ -153,7 +142,7 @@ export default function Experience() {
                       aria-controls={detailsId}
                       onClick={() => toggleRole(experience.number)}
                     >
-                      {isExpanded ? "Show Less −" : "Read More +"}
+                      {isExpanded ? "Read less" : "Read more"}
                     </button>
                   )}
                 </div>
