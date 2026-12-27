@@ -8,7 +8,7 @@ import ScrollArrow from "@/components/ScrollArrow";
 import ScrollScenes from "@/components/ScrollScenes";
 import ThemeToggle from "@/components/ThemeToggle";
 import TopBar from "@/components/TopBar";
-import { Cards, projects } from "@/components/Work";
+import { Shots, projects } from "@/components/Work";
 import { services } from "@/data/services";
 
 type Service = {
@@ -55,9 +55,13 @@ export default function ServicePage({ path, kicker, heading, intro, project, blo
           <div className="project-head reveal" data-reveal>
             <p className="when">Proof</p>
             <h2>{proof.title}</h2>
-            <p className="note">{proof.text}</p>
+            <p className="note">
+              {proof.text}
+              {" "}
+              <a className="know-more" href="#contact">Know more</a>
+            </p>
           </div>
-          <Cards project={proof} />
+          <Shots project={proof} />
         </section>
 
         <section className="screen" aria-labelledby="what-title">

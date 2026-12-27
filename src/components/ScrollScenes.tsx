@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// Writes scroll progress into CSS variables; all animation lives in globals.css.
+// The background dots.
 export default function ScrollScenes() {
   const sea = useRef<HTMLCanvasElement>(null);
 
@@ -43,49 +43,6 @@ export default function ScrollScenes() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", size);
       theme.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    const scenes = document.querySelectorAll<HTMLElement>("[data-scene]");
-    // Scenes only: a variable on the root would restyle the whole page on every scroll.
-    const update = () => {
-      scenes.forEach((scene) => {
-        const { top, height } = scene.getBoundingClientRect();
-        // Measure against the pinned screen, not window.innerHeight: a phone's address bar
-        // changes innerHeight mid-scroll, so progress would drift and skip steps.
-        const pin = scene.querySelector<HTMLElement>(".scene-pin")?.offsetHeight ?? window.innerHeight;
-        const progress = -top / Math.max(1, height - pin);
-        scene.style.setProperty("--p", Math.min(1, Math.max(0, progress)).toFixed(3));
-      });
-    };
-    // The width each dot grows to when it turns into its word.
-    const widths = () =>
-      document.querySelectorAll<HTMLElement>("[data-word]").forEach((word) => {
-        word.parentElement?.style.setProperty("--w", `${word.offsetWidth}px`);
-      });
-    // How far each [data-lift] element sits above the middle of its pinned screen.
-    const measure = () =>
-      document.querySelectorAll<HTMLElement>("[data-lift]").forEach((el) => {
-        const lift = (el.parentElement?.clientHeight ?? 0) / 2 - el.offsetTop - el.offsetHeight / 2;
-        el.style.setProperty("--lift", `${lift}px`);
-      });
-    update();
-    measure();
-    widths();
-    document.fonts.ready.then(() => {
-      measure();
-      widths();
-    });
-    window.addEventListener("resize", widths);
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("resize", widths);
     };
   }, []);
 

@@ -34,7 +34,7 @@ export default function SkillsScreen() {
       return;
     }
     setClosing(true);
-    timer.current = window.setTimeout(() => dialog.current?.close(), 950);
+    timer.current = window.setTimeout(() => dialog.current?.close(), 720);
   };
 
   return (
@@ -69,8 +69,8 @@ export default function SkillsScreen() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search a skill"
-              aria-label="Search a skill"
+              placeholder="Search the skill you need"
+              aria-label="Search the skill you need"
             />
             <p role="status">
               {q && !found && (
