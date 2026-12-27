@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import CustomCursor from "@/components/CustomCursor";
 import "./globals.css";
+import { Anton } from "next/font/google";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
+
+// The tall heading font, shared by every page.
+const display = Anton({ weight: "400", subsets: ["latin"], variable: "--display" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -93,7 +97,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={display.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         {/* Applies a saved light-mode choice before anything is painted. */}
         <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.dataset.theme=localStorage.getItem("trudev-theme")||"dark"}catch(e){}` }} />

@@ -6,7 +6,7 @@ const service = {
   title: "Freelance Zoho One Developer in India: Entire Zoho Ecosystem",
   description: "Hire a Zoho One developer in India for CRM, Creator, Desk, Books, Analytics and more: setup, Deluge automation and integrations. Remote.",
   kicker: "Zoho developer · Zoho One",
-  heading: <>Your whole business, running on <em>one</em> Zoho.</>,
+  heading: <><span className="line">Your problem first.</span> <span className="line">Then the <em>right</em> Zoho.</span></>,
   intro: "Zoho developer in Kerala, India. I make your sales, finance, support and marketing apps run as one system.",
   project: "A buyers agency suite on Zoho",
   blocks: [

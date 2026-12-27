@@ -23,9 +23,9 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-container">
         <div className="footer-brand">
-          <a href="#top" aria-label="TRUDEV, back to top">
+          <Link href="/" aria-label="TRUDEV, home">
             TRUDEV
-          </a>
+          </Link>
 
           <p>
             <span>Forward Deployed Engineer</span>
