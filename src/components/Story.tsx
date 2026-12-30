@@ -1,5 +1,9 @@
 import { useEffect, useRef } from "react";
+import Image from "next/image";
+import photo from "@/assets/images/dev-hero-cutout.webp";
+import face from "@/assets/images/dev-face-cutout.webp";
 import Ribbon from "@/components/Ribbon";
+import { github, linkedin } from "@/components/SayHello";
 
 const companyLogos: Record<string, string> = {
   Wipro: "/clients/wipro.png",
@@ -20,26 +24,28 @@ export function Intro() {
   return (
     <>
       <section className="hp-hero">
-        <h1 className="hp-square">
-          {/* One square: first name across the top, surname down the right, role filling the rest.
-              textLength stretches each line to its exact space on every screen. */}
-          <svg viewBox="0 0 1000 1000" role="img" aria-label="I&rsquo;m Amal Dev Anilkumar, Forward Deployed Engineer.">
-            <text className="red" x="0" y="200" fontSize="233" textLength="1000" lengthAdjust="spacingAndGlyphs">I&rsquo;m Amal Dev</text>
-            {" "}
-            <text className="red" transform="translate(780 224) rotate(90)" fontSize="256" textLength="776" lengthAdjust="spacingAndGlyphs">Anilkumar</text>
-            {" "}
-            <text x="0" y="468" fontSize="287" textLength="756" lengthAdjust="spacingAndGlyphs">Forward</text>
-            {" "}
-            <text x="0" y="734" fontSize="287" textLength="756" lengthAdjust="spacingAndGlyphs">Deployed</text>
-            {" "}
-            <text x="0" y="1000" fontSize="287" textLength="756" lengthAdjust="spacingAndGlyphs">Engineer.</text>
-          </svg>
+        <h1 className="hp-name">
+          <span className="hp-line red">Amal Dev Anilkumar,</span>{" "}
+          <span className="hp-line">Forward Deployed Engineer.</span>
         </h1>
-        <p className="hp-actions">
+        <p className="hp-intro">&ldquo;I turn business problems into working solutions.&rdquo;</p>
+        <div className="hp-actions">
           <a className="hp-go" href="#contact">Hire Me</a>
           <a className="hp-go" href="/Amal_Dev_Anilkumar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        </p>
+          <span className="hp-social">
+            <a className="hp-mail" href="mailto:amaldevanil129@gmail.com?subject=Project%20Enquiry" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" />
+                <path d="M3 6l9 7 9-7" />
+              </svg>
+            </a>
+            {linkedin}
+            {github}
+          </span>
+        </div>
         <i className="hp-scroll" aria-hidden="true" />
+        <Image className="hp-photo" src={photo} alt="Amal Dev Anilkumar" />
+        <Image className="hp-face" src={face} alt="Amal Dev Anilkumar" />
       </section>
 
       <section className="hp-section" id="about" aria-labelledby="about-title">
@@ -70,7 +76,7 @@ export function Experience() {
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - top) / height));
       el.style.setProperty("--p", p.toFixed(3));
       const jobs = [...el.querySelectorAll<HTMLElement>("li[data-time]")];
-      const here = jobs.findLast((job) => job.offsetTop <= p * height) ?? jobs[0];
+      const here = jobs.findLast((job) => job.offsetTop <= p * el.offsetHeight) ?? jobs[0];
       el.querySelector(".hp-dot")!.textContent = here.dataset.time!;
     };
     update();
